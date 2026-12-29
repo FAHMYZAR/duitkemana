@@ -157,7 +157,7 @@ class _BerandaPageState extends State<BerandaPage> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: context.t.surface,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -167,7 +167,7 @@ class _BerandaPageState extends State<BerandaPage> {
             children: [
               Text(label,
                   style: TextStyle(
-                      fontSize: 13, color: context.t.textGrey)),
+                      fontSize: 13, color: const Color(0xFF5C5D66))),
               const Spacer(),
               Icon(ikon, size: 18, color: warna),
             ],
@@ -268,11 +268,11 @@ class _BerandaPageState extends State<BerandaPage> {
             children: [
               Expanded(
                   child: _kartuTotal('Pemasukan', r.totalMasuk,
-                      context.t.income, Icons.north_east)),
+                      const Color(0xFF0B6B3A), Icons.north_east)),
               SizedBox(width: 12),
               Expanded(
                   child: _kartuTotal('Pengeluaran', r.totalKeluar,
-                      context.t.expense, Icons.south_east)),
+                      const Color(0xFFC4190F), Icons.south_east)),
             ],
           ),
           const SizedBox(height: 14),
