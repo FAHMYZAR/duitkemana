@@ -30,14 +30,6 @@ Semua screenshot di bawah diambil langsung dari aplikasi di device (RMX1971, 108
 |---|---|
 | <img src="docs/screenshots/form.png" width="260" alt="Form tambah transaksi DuitKemana"> | <img src="docs/screenshots/profil.png" width="260" alt="Profil DuitKemana"> |
 
-### Dokumen desain (mockup UI/UX)
-
-Spesifikasi visual awal aplikasi ada di `Reference/duit-kemana-uiux.pdf`. Dua halamannya:
-
-| Mockup Beranda | Mockup Login & Profil |
-|---|---|
-| <img src="docs/screenshots/mockup-beranda.png" width="320" alt="Mockup Beranda"> | <img src="docs/screenshots/mockup-login-profil.png" width="320" alt="Mockup Login dan Profil"> |
-
 ## Fitur
 
 - **Autentikasi** — daftar khusus `@almaata.ac.id`, login, logout. Token (berlaku 30 hari) disimpan di secure storage; respons 401 otomatis mengarahkan kembali ke login.
@@ -74,9 +66,6 @@ assets/
 docs/
   DESAIN-DARI-KEDAI.md dokumen design system lengkap hasil bedah referensi
   screenshots/         screenshot aplikasi untuk README ini
-Reference/
-  duit-kemana-uiux.pdf spesifikasi UI/UX awal (8 halaman)
-  Kedai-Fahmyzzx.html  file referensi design system (HTML satu file)
 ```
 
 API yang dipakai: `POST /api/auth/register|login|logout`, `GET /api/auth/me`, `GET/POST /api/transaksi`, `PUT/DELETE /api/transaksi/:id`, `GET /api/ringkasan?bulan=YYYY-MM`. Semua respons berbentuk `{ success, data }` atau `{ success: false, message }`; pesan error API ditampilkan apa adanya.
