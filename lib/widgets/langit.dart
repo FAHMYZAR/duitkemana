@@ -17,11 +17,11 @@ class LangitMalam extends StatelessWidget {
       );
 
   Widget _awan(double w) {
-    final c = Colors.white.withValues(alpha: 0.16);
+    final c = Colors.white;
     return SizedBox(
       width: w,
       height: w * 0.45,
-      child: Stack(
+      child: Opacity(opacity: 0.16, child: Stack(
         children: [
           Positioned(
             left: w * 0.18,
@@ -54,6 +54,7 @@ class LangitMalam extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

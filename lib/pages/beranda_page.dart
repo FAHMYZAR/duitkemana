@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../core/categories.dart';
 import '../core/format.dart';
 import '../core/theme.dart';
 import '../models/ringkasan.dart';
@@ -9,7 +8,6 @@ import '../services/api_service.dart';
 import '../services/auth_guard.dart';
 import '../services/auth_service.dart';
 import '../widgets/animasi_angka.dart';
-import '../widgets/charts.dart';
 import '../widgets/kartu_transaksi.dart';
 import '../widgets/state_view.dart';
 
@@ -92,8 +90,6 @@ class _BerandaPageState extends State<BerandaPage> {
       return LoadingView();
     }
     final user = _user!;
-    final top = [...r.pengeluaranPerKategori]
-      ..sort((a, b) => b.total.compareTo(a.total));
     return RefreshIndicator(
       color: context.t.primary,
       onRefresh: _muat,
@@ -107,28 +103,6 @@ class _BerandaPageState extends State<BerandaPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Pengeluaran per Kategori',
-                    style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: context.t.textDark)),
-                const SizedBox(height: 14),
-                if (top.isEmpty)
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
-                    child: Text('Belum ada pengeluaran bulan ini.',
-                        style: TextStyle(color: context.t.textGrey)),
-                  )
-                else
-                  Row(
-                    children: [
-                      for (final k in top.take(3)) ...[
-                        Expanded(child: _ubinKategori(k, r.totalKeluar)),
-                        const SizedBox(width: 12),
-                      ],
-                    ],
-                  ),
-                const SizedBox(height: 24),
                 Row(
                   children: [
                     Text('Transaksi Terakhir',
@@ -174,29 +148,6 @@ class _BerandaPageState extends State<BerandaPage> {
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _ubinKategori(KategoriTotal k, int totalKeluar) {
-    final info = kategoriOf(k.kategori);
-    final persen = totalKeluar == 0 ? 0 : (k.total / totalKeluar * 100).round();
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      decoration: BoxDecoration(
-        color: context.t.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.t.divider),
-      ),
-      child: Column(
-        children: [
-          MiniDonut(
-              info: info,
-              fraction: totalKeluar == 0 ? 0 : k.total / totalKeluar),
-          const SizedBox(height: 10),
-          Text('${info.label} $persen%',
-              style: TextStyle(fontSize: 13, color: context.t.textGrey)),
         ],
       ),
     );
@@ -302,7 +253,7 @@ class _BerandaPageState extends State<BerandaPage> {
                 borderRadius: BorderRadius.circular(30),
                 child: CircleAvatar(
                   radius: 28,
-                  backgroundColor: context.t.surface,
+                  backgroundColor: Colors.white,
                   child: Text(inisial,
                       style: TextStyle(
                           color: context.t.primary,

@@ -335,7 +335,7 @@ class _FormBodyState extends State<_FormBody> {
                 curve: AppMotion.pegas,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: keluarAktif ? context.t.expense : context.t.income,
+                    color: keluarAktif ? const Color(0xFFC4190F) : const Color(0xFF0B6B3A),
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),

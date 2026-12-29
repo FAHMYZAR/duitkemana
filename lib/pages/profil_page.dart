@@ -191,7 +191,7 @@ class _ProfilPageState extends State<ProfilPage> {
                   style: TextStyle(
                       fontSize: 27,
                       fontWeight: FontWeight.w800,
-                      color: context.t.primary)),
+                      color: context.t.biruTeks)),
             ],
           ),
         ),

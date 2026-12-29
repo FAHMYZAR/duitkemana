@@ -22,7 +22,7 @@ class KategoriChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? context.t.surface : context.t.isiAbu,
+      color: selected ? context.t.biruMuda : context.t.isiAbu,
       elevation: selected ? 1.5 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(99),
@@ -76,7 +76,7 @@ class TeksChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? context.t.surface : context.t.isiAbu,
+      color: selected ? context.t.biruMuda : context.t.isiAbu,
       elevation: selected ? 1.5 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(12),

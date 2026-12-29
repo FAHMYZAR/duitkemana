@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/theme.dart';
-import 'pages/home_page.dart';
-import 'pages/login_page.dart';
+import 'pages/splash_page.dart';
 import 'services/session.dart';
 
 Future<void> main() async {
@@ -22,7 +21,7 @@ class DuitKemanaApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.dark,
-      home: hasToken ? const HomePage() : const LoginPage(),
+      home: SplashPage(hasToken: hasToken),
     );
   }
 }
