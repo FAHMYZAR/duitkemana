@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="bg" x2=".25" y2="1"><stop stop-color="#18524f"/><stop offset="1" stop-color="#041416"/></linearGradient></defs><rect width="400" height="400" rx="92" fill="url(#bg)"/><g transform="translate(64 97) scale(.92)">
+ <defs>
+  <linearGradient id="body" x1=".1" y1="1" x2=".38" y2="0">
+   <stop stop-color="#058176"/><stop offset=".62" stop-color="#0fac99"/><stop offset="1" stop-color="#1cccb8"/>
+  </linearGradient>
+  <linearGradient id="top" x1="0" x2=".5" y1="0" y2="1">
+   <stop stop-color="#97fff8"/><stop offset=".46" stop-color="#27efd4"/><stop offset="1" stop-color="#13d4bb"/>
+  </linearGradient>
+  <linearGradient id="edge">
+   <stop stop-color="#84fff3"/><stop offset=".4" stop-color="#1bb5a4"/><stop offset="1" stop-color="#05776a"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#edge)" d="M56 56 79 1l213 8 1 6-40 52-192-6Z"/>
+ <path fill="url(#top)" d="M56 56 79 1l212 8-40 53Z"/>
+ <path fill="#05695e" opacity=".28" d="m260 8 31 1-40 53-27-1Z"/>
+ <path fill="#08645b" d="m0 222 52-144 179 6 3 4-37 54-89-2-34 84Z"/>
+ <path fill="url(#body)" d="m0 222 52-144 178 6-36 55-92-3-35 87Z"/>
+ <path fill="#045c56" opacity=".26" d="m213 84 17 0-36 55-18-1Z"/>
+ <path fill="none" stroke="url(#edge)" stroke-width="2" d="M1 220 53 79l177 6M57 56 80 2l210 8"/>
+
+</g></svg>

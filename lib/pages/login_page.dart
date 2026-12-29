@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../core/theme.dart';
 import '../pages/home_page.dart';
 import '../pages/register_page.dart';
@@ -63,19 +64,10 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const SizedBox(height: 32),
               Center(
-                child: Container(
+                child: SvgPicture.asset(
+                  'assets/logo/app-icon.svg',
                   width: 112,
                   height: 112,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text('Rp',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 44,
-                          fontWeight: FontWeight.w800)),
                 ),
               ),
               const SizedBox(height: 20),

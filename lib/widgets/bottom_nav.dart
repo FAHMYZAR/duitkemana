@@ -1,10 +1,13 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import '../core/theme.dart';
+import 'app_icon.dart';
 
-/// Nav bawah: Beranda, Laporan, tombol + di tengah, Profil.
-/// Tab aktif dianimasikan: pil biru muda muncul halus di belakang ikon,
-/// ikon sedikit membesar, label berubah warna. Animasi 240ms easeOutCubic.
-/// current: 0=beranda, 1=laporan, 2=transaksi (tidak ada tab aktif), 3=profil.
+/// Nav bawah melayang gaya `.menu-bawah` Kedai-Fahmyzzx.html:
+/// pill kaca (blur 22) yang mengambang 16px dari tepi, indikator biru
+/// muda meluncur 500ms kurva lenting ke tab aktif.
+/// Slot: 0 Beranda, 1 Laporan, 2 tombol tambah, 3 Profil.
+/// current 2 = halaman Transaksi (tidak ada indikator aktif).
 class AppBottomNav extends StatelessWidget {
   final int current;
   final ValueChanged<int> onTapTab;
@@ -16,47 +19,47 @@ class AppBottomNav extends StatelessWidget {
     required this.onAdd,
   });
 
-  Widget _tab(IconData icon, String label, int index) {
+  Widget _tab(String svg, String label, int index) {
     final aktif = current == index;
-    final warna = aktif ? AppColors.primary : AppColors.textGrey;
+    final warna = aktif ? AppColors.biruTeks : AppColors.textGrey;
     return Expanded(
       child: InkWell(
         onTap: () => onTapTab(index),
+        borderRadius: BorderRadius.circular(99),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 240),
-              curve: Curves.easeOutCubic,
-              width: 54,
-              height: 31,
-              decoration: BoxDecoration(
-                color: aktif
-                    ? AppColors.primary.withValues(alpha: 0.12)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Center(
-                child: AnimatedScale(
-                  scale: aktif ? 1.1 : 1.0,
-                  duration: const Duration(milliseconds: 240),
-                  curve: Curves.easeOutCubic,
-                  child: Icon(icon, size: 25, color: warna),
-                ),
-              ),
-            ),
-            const SizedBox(height: 3),
-            AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 240),
-              curve: Curves.easeOutCubic,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: aktif ? FontWeight.w700 : FontWeight.w500,
-                color: warna,
-              ),
-              child: Text(label),
-            ),
+            AppIcon(name: svg, size: 22, color: warna),
+            const SizedBox(height: 2),
+            Text(label,
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.11,
+                    color: warna)),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tambah() {
+    return Expanded(
+      child: Center(
+        child: Material(
+          color: AppColors.primary,
+          shape: const CircleBorder(),
+          elevation: 2,
+          shadowColor: AppColors.primary.withValues(alpha: 0.35),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onAdd,
+            child: const SizedBox(
+              width: 48,
+              height: 48,
+              child: AppIcon(name: 'i-add', size: 24, color: Colors.white),
+            ),
+          ),
         ),
       ),
     );
@@ -64,39 +67,62 @@ class AppBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: AppColors.divider)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 68,
-          child: Row(
-            children: [
-              _tab(Icons.home_outlined, 'Beranda', 0),
-              _tab(Icons.pie_chart_outline, 'Laporan', 1),
-              Expanded(
-                child: Center(
-                  child: Material(
-                    color: AppColors.primary,
-                    shape: const CircleBorder(),
-                    elevation: 2,
-                    child: InkWell(
-                      customBorder: const CircleBorder(),
-                      onTap: onAdd,
-                      child: const SizedBox(
-                        width: 52,
-                        height: 52,
-                        child: Icon(Icons.add, color: Colors.white, size: 30),
-                      ),
-                    ),
-                  ),
-                ),
+    final bawah = MediaQuery.of(context).padding.bottom;
+    final slotAktif = current == 2 ? -1 : current;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 6, 16, 12 + bawah * 0.6),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(99),
+          boxShadow: AppColors.kacaBayang,
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(99),
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+            child: Container(
+              height: 64,
+              decoration: BoxDecoration(
+                color: AppColors.kaca,
+                borderRadius: BorderRadius.circular(99),
+                border: Border.all(color: AppColors.kacaTepi, width: 0.75),
               ),
-              _tab(Icons.person_outline, 'Profil', 3),
-            ],
+              child: LayoutBuilder(
+                builder: (context, cons) {
+                  final slotW = (cons.maxWidth - 8) / 4;
+                  return Stack(
+                    children: [
+                      AnimatedPositioned(
+                        left: slotAktif < 0 ? 4 : 4 + slotAktif * slotW,
+                        top: 4,
+                        bottom: 4,
+                        width: slotW,
+                        duration: const Duration(milliseconds: 500),
+                        curve: AppMotion.lenting,
+                        child: AnimatedOpacity(
+                          opacity: slotAktif < 0 ? 0 : 1,
+                          duration: const Duration(milliseconds: 200),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.biruMuda,
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          _tab('f-home', 'Beranda', 0),
+                          _tab('f-chart', 'Laporan', 1),
+                          _tambah(),
+                          _tab('f-user', 'Profil', 3),
+                        ],
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
           ),
         ),
       ),

@@ -187,9 +187,22 @@ class _ProfilPageState extends State<ProfilPage> {
               ),
             ),
             const SizedBox(height: 18),
-            _baris('Transaksi bulan ini', '${r.jumlahTransaksi} transaksi'),
-            const Divider(color: AppColors.divider, height: 1),
-            _baris('Kategori terboros', terboros),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(26),
+              ),
+              clipBehavior: Clip.antiAlias,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                children: [
+                  _baris(
+                      'Transaksi bulan ini', '${r.jumlahTransaksi} transaksi'),
+                  const Divider(color: AppColors.divider, height: 1),
+                  _baris('Kategori terboros', terboros),
+                ],
+              ),
+            ),
             const SizedBox(height: 24),
             OutlinedButton(
               onPressed: _keluarLoading ? null : _keluar,

@@ -16,21 +16,24 @@ class KategoriInfo {
   );
 }
 
+/// Warna ubin menyusul gradasi `.ubin` Kedai-Fahmyzzx:
+/// biru, jingga, nila, toska, merah, abu, hijau, malam
+/// (nilai di bawah adalah titik tengah tiap gradasi).
 const semuaKategori = [
-  KategoriInfo('makan', 'Makan', Color(0xFF1E88E5), Icons.restaurant, false),
+  KategoriInfo('makan', 'Makan', Color(0xFF2563EB), Icons.restaurant, false),
   KategoriInfo(
-      'transport', 'Transport', Color(0xFFFF9800), Icons.directions_car, false),
-  KategoriInfo('kos', 'Kos', Color(0xFF7C4DFF), Icons.home, false),
-  KategoriInfo('kuliah', 'Kuliah', Color(0xFF009688), Icons.book, false),
+      'transport', 'Transport', Color(0xFFF85D25), Icons.directions_car, false),
+  KategoriInfo('kos', 'Kos', Color(0xFF6A63E6), Icons.home, false),
+  KategoriInfo('kuliah', 'Kuliah', Color(0xFF1DB3A6), Icons.book, false),
   KategoriInfo(
-      'nongkrong', 'Nongkrong', Color(0xFFEC407A), Icons.local_cafe, false),
-  KategoriInfo('langganan', 'Langganan', Color(0xFF607D8B),
+      'nongkrong', 'Nongkrong', Color(0xFFF04A3C), Icons.local_cafe, false),
+  KategoriInfo('langganan', 'Langganan', Color(0xFF7C8DA6),
       Icons.play_circle_outline, false),
-  KategoriInfo('kiriman', 'Kiriman', Color(0xFF0E9F6E), Icons.download, true),
-  KategoriInfo('beasiswa', 'Beasiswa', Color(0xFF00897B), Icons.school, true),
-  KategoriInfo('kerja', 'Kerja', Color(0xFF1565C0), Icons.work, true),
+  KategoriInfo('kiriman', 'Kiriman', Color(0xFF22B573), Icons.download, true),
+  KategoriInfo('beasiswa', 'Beasiswa', Color(0xFF0F9F98), Icons.school, true),
+  KategoriInfo('kerja', 'Kerja', Color(0xFF39466B), Icons.work, true),
   KategoriInfo(
-      'lain-lain', 'Lain-lain', Color(0xFF9AA0A6), Icons.more_horiz, false),
+      'lain-lain', 'Lain-lain', Color(0xFF8A8F9C), Icons.more_horiz, false),
 ];
 
 final keluarKategori =

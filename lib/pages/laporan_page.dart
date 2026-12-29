@@ -244,9 +244,23 @@ class _LaporanPageState extends State<LaporanPage> {
                             style: TextStyle(color: AppColors.textGrey)),
                       )
                     else
-                      for (final t in tx)
-                        KartuTransaksi(
-                            transaksi: t, onTap: () => widget.onOpenForm(t)),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(26),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 6),
+                        child: Column(
+                          children: [
+                            for (final t in tx)
+                              KartuTransaksi(
+                                  transaksi: t,
+                                  onTap: () => widget.onOpenForm(t)),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               );

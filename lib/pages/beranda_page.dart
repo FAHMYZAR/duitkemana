@@ -164,9 +164,23 @@ class _BerandaPageState extends State<BerandaPage> {
                             style: TextStyle(color: AppColors.textGrey)),
                       )
                     else
-                      for (final tx in terakhir)
-                        KartuTransaksi(
-                            transaksi: tx, onTap: () => widget.onOpenForm(tx)),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(26),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 6),
+                        child: Column(
+                          children: [
+                            for (final tx in terakhir)
+                              KartuTransaksi(
+                                  transaksi: tx,
+                                  onTap: () => widget.onOpenForm(tx)),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
               ),

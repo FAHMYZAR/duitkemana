@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/categories.dart';
 import '../core/format.dart';
+import '../core/theme.dart';
 import '../models/transaksi.dart';
 import '../services/api_service.dart';
 import '../services/auth_guard.dart';
@@ -80,7 +81,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                     style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF1A2433))),
+                        color: AppColors.textDark)),
                 const Spacer(),
                 BulanPickerButton(
                   value: _bulan,
@@ -138,7 +139,7 @@ class _TransaksiPageState extends State<TransaksiPage> {
                 final data = snap.data ?? const [];
                 if (data.isEmpty) {
                   return RefreshIndicator(
-                    color: const Color(0xFF1E88E5),
+                    color: AppColors.primary,
                     onRefresh: _tarikRefresh,
                     child: ListView(
                       children: const [
@@ -149,14 +150,29 @@ class _TransaksiPageState extends State<TransaksiPage> {
                   );
                 }
                 return RefreshIndicator(
-                  color: const Color(0xFF1E88E5),
+                  color: AppColors.primary,
                   onRefresh: _tarikRefresh,
-                  child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    itemCount: data.length,
-                    itemBuilder: (_, i) => KartuTransaksi(
-                      transaksi: data[i],
-                      onTap: () => widget.onOpenForm(data[i]),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(26),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: ListView.separated(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 6, horizontal: 16),
+                        itemCount: data.length,
+                        separatorBuilder: (_, _) => const Padding(
+                          padding: EdgeInsets.only(left: 45),
+                          child: Divider(height: 1, color: AppColors.divider),
+                        ),
+                        itemBuilder: (_, i) => KartuTransaksi(
+                          transaksi: data[i],
+                          onTap: () => widget.onOpenForm(data[i]),
+                        ),
+                      ),
                     ),
                   ),
                 );
