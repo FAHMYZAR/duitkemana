@@ -1,40 +1,61 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import '../core/theme.dart';
-import 'app_icon.dart';
 
-/// Nav bawah melayang gaya `.menu-bawah` Kedai-Fahmyzzx.html:
-/// pill kaca (blur 22) yang mengambang 16px dari tepi, indikator biru
-/// muda meluncur 500ms kurva lenting ke tab aktif.
-/// Slot: 0 Beranda, 1 Laporan, 2 tombol tambah, 3 Profil.
-/// current 2 = halaman Transaksi (tidak ada indikator aktif).
+/// Nav bawah melayang 5 slot gaya `.menu-bawah` Kedai-Fahmyzzx:
+/// Beranda | Transaksi | Tambah | Laporan | Profil.
+/// PageView hanya punya 4 halaman (0..3); tombol tambah adalah aksi
+/// membuka sheet, bukan halaman. Indikator posisinya mengikuti
+/// `PageController.page` secara real-time (mengikuti jari saat swipe,
+/// ikut kembali saat swipe dibatalkan).
 class AppBottomNav extends StatelessWidget {
-  final int current;
-  final ValueChanged<int> onTapTab;
+  final PageController controller;
+  final int currentPage;
+  final ValueChanged<int> onTapPage;
   final VoidCallback onAdd;
   const AppBottomNav({
     super.key,
-    required this.current,
-    required this.onTapTab,
+    required this.controller,
+    required this.currentPage,
+    required this.onTapPage,
     required this.onAdd,
   });
 
-  Widget _tab(String svg, String label, int index) {
-    final aktif = current == index;
-    final warna = aktif ? AppColors.biruTeks : AppColors.textGrey;
+  // page index -> slot index (slot 2 adalah tombol tambah)
+  static double _slotUntukPage(double page) {
+    if (page <= 1) return page;
+    if (page <= 2) return 1 + (page - 1) * 2;
+    return 3 + (page - 2);
+  }
+
+  Widget _tab(int page, String label, IconData outline, IconData filled,
+      double pageFloat) {
+    final activity = (1 - (pageFloat - page).abs()).clamp(0.0, 1.0);
+    final warna = Color.lerp(AppColors.textGrey, AppColors.biruTeks, activity)!;
+    final terisi = activity > 0.5;
     return Expanded(
       child: InkWell(
-        onTap: () => onTapTab(index),
+        onTap: () => onTapPage(page),
         borderRadius: BorderRadius.circular(99),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AppIcon(name: svg, size: 22, color: warna),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              transitionBuilder: (child, anim) => FadeTransition(
+                opacity: anim,
+                child: ScaleTransition(scale: anim, child: child),
+              ),
+              child: Icon(terisi ? filled : outline,
+                  key: ValueKey(terisi), size: 23, color: warna),
+            ),
             const SizedBox(height: 2),
             Text(label,
                 style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: activity > 0.5
+                        ? FontWeight.w600
+                        : FontWeight.w500,
                     letterSpacing: -0.11,
                     color: warna)),
           ],
@@ -57,7 +78,7 @@ class AppBottomNav extends StatelessWidget {
             child: const SizedBox(
               width: 48,
               height: 48,
-              child: AppIcon(name: 'i-add', size: 24, color: Colors.white),
+              child: Icon(Icons.add, color: Colors.white, size: 26),
             ),
           ),
         ),
@@ -68,7 +89,6 @@ class AppBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bawah = MediaQuery.of(context).padding.bottom;
-    final slotAktif = current == 2 ? -1 : current;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 6, 16, 12 + bawah * 0.6),
       child: Container(
@@ -89,36 +109,44 @@ class AppBottomNav extends StatelessWidget {
               ),
               child: LayoutBuilder(
                 builder: (context, cons) {
-                  final slotW = (cons.maxWidth - 8) / 4;
-                  return Stack(
-                    children: [
-                      AnimatedPositioned(
-                        left: slotAktif < 0 ? 4 : 4 + slotAktif * slotW,
-                        top: 4,
-                        bottom: 4,
-                        width: slotW,
-                        duration: const Duration(milliseconds: 500),
-                        curve: AppMotion.lenting,
-                        child: AnimatedOpacity(
-                          opacity: slotAktif < 0 ? 0 : 1,
-                          duration: const Duration(milliseconds: 200),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: AppColors.biruMuda,
-                              borderRadius: BorderRadius.circular(99),
+                  final slotW = (cons.maxWidth - 8) / 5;
+                  return AnimatedBuilder(
+                    animation: controller,
+                    builder: (context, _) {
+                      final pageFloat = controller.hasClients
+                          ? (controller.page ?? currentPage.toDouble())
+                          : currentPage.toDouble();
+                      final slot = _slotUntukPage(pageFloat).clamp(0.0, 4.0);
+                      return Stack(
+                        children: [
+                          Positioned(
+                            left: 4 + slot * slotW,
+                            top: 4,
+                            bottom: 4,
+                            width: slotW,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AppColors.biruMuda,
+                                borderRadius: BorderRadius.circular(99),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          _tab('f-home', 'Beranda', 0),
-                          _tab('f-chart', 'Laporan', 1),
-                          _tambah(),
-                          _tab('f-user', 'Profil', 3),
+                          Row(
+                            children: [
+                              _tab(0, 'Beranda', Icons.home_outlined,
+                                  Icons.home, pageFloat),
+                              _tab(1, 'Transaksi', Icons.receipt_long_outlined,
+                                  Icons.receipt_long, pageFloat),
+                              _tambah(),
+                              _tab(2, 'Laporan', Icons.bar_chart_outlined,
+                                  Icons.bar_chart, pageFloat),
+                              _tab(3, 'Profil', Icons.person_outline,
+                                  Icons.person, pageFloat),
+                            ],
+                          ),
                         ],
-                      ),
-                    ],
+                      );
+                    },
                   );
                 },
               ),

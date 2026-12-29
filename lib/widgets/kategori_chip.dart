@@ -9,12 +9,14 @@ class KategoriChip extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
   final bool withIcon;
+  final bool compact;
   const KategoriChip({
     super.key,
     required this.info,
     required this.selected,
     this.onTap,
     this.withIcon = true,
+    this.compact = false,
   });
 
   @override
@@ -28,7 +30,8 @@ class KategoriChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(99),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: EdgeInsets.symmetric(
+              horizontal: compact ? 10 : 16, vertical: compact ? 8 : 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(99),
             border: Border.all(
@@ -39,13 +42,13 @@ class KategoriChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (withIcon) ...[
-                Icon(info.icon, size: 18, color: info.color),
-                const SizedBox(width: 8),
+                Icon(info.icon, size: compact ? 16 : 18, color: info.color),
+                SizedBox(width: compact ? 6 : 8),
               ],
               Text(
                 info.label,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: compact ? 13 : 15,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   color: AppColors.textDark,
                 ),

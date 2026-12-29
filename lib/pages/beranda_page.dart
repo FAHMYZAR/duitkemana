@@ -8,18 +8,21 @@ import '../models/user.dart';
 import '../services/api_service.dart';
 import '../services/auth_guard.dart';
 import '../services/auth_service.dart';
+import '../widgets/animasi_angka.dart';
 import '../widgets/charts.dart';
 import '../widgets/kartu_transaksi.dart';
 import '../widgets/state_view.dart';
 
 class BerandaPage extends StatefulWidget {
   final ValueNotifier<int> refreshTick;
+  final ValueNotifier<int> scrollTopTick;
   final VoidCallback onSeeAll;
   final VoidCallback onOpenProfil;
   final ValueChanged<Transaksi?> onOpenForm;
   const BerandaPage({
     super.key,
     required this.refreshTick,
+    required this.scrollTopTick,
     required this.onSeeAll,
     required this.onOpenProfil,
     required this.onOpenForm,
@@ -29,165 +32,150 @@ class BerandaPage extends StatefulWidget {
 }
 
 class _BerandaPageState extends State<BerandaPage> {
-  late Future<(User, Ringkasan, List<Transaksi>)> _future;
+  User? _user;
+  Ringkasan? _ringkasan;
+  List<Transaksi> _terakhir = const [];
+  String? _error;
+  final ScrollController _scroll = ScrollController();
 
   @override
   void initState() {
     super.initState();
-    widget.refreshTick.addListener(_refresh);
-    _future = _load();
+    widget.refreshTick.addListener(_muat);
+    widget.scrollTopTick.addListener(_keAtas);
+    _muat();
   }
 
   @override
   void dispose() {
-    widget.refreshTick.removeListener(_refresh);
+    widget.refreshTick.removeListener(_muat);
+    widget.scrollTopTick.removeListener(_keAtas);
+    _scroll.dispose();
     super.dispose();
   }
 
-  void _refresh() {
-    if (mounted) setState(() => _future = _load());
+  void _keAtas() {
+    if (_scroll.hasClients) {
+      _scroll.animateTo(0,
+          duration: const Duration(milliseconds: 300), curve: AppMotion.pegas);
+    }
   }
 
-  Future<void> _tarikRefresh() async {
-    _refresh();
-    try {
-      await _future;
-    } catch (_) {}
-  }
-
-  Future<(User, Ringkasan, List<Transaksi>)> _load() async {
+  Future<void> _muat() async {
     try {
       final api = ApiService();
+      final userFut =
+          _user == null ? AuthService(api).me() : Future.value(_user!);
       final results = await Future.wait([
-        AuthService(api).me(),
+        userFut,
         api.getRingkasan(bulanParam(DateTime.now())),
         api.getTransaksi(),
       ]);
-      return (
-        results[0] as User,
-        results[1] as Ringkasan,
-        results[2] as List<Transaksi>,
-      );
+      if (!mounted) return;
+      setState(() {
+        _user = results[0] as User;
+        _ringkasan = results[1] as Ringkasan;
+        _terakhir = (results[2] as List<Transaksi>).take(5).toList();
+        _error = null;
+      });
     } catch (e) {
-      if (mounted && await tanganiErrorApi(context, e)) {
-        return (
-          const User(id: 0, nama: '', email: ''),
-          const Ringkasan(
-            bulan: '',
-            saldoTotal: 0,
-            totalMasuk: 0,
-            totalKeluar: 0,
-            jumlahTransaksi: 0,
-            pengeluaranPerKategori: [],
-            pemasukanPerKategori: [],
-            kategoriTerboros: null,
-          ),
-          const <Transaksi>[],
-        );
-      }
-      rethrow;
+      if (mounted && await tanganiErrorApi(context, e)) return;
+      if (mounted) setState(() => _error = e.toString());
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<(User, Ringkasan, List<Transaksi>)>(
-      future: _future,
-      builder: (context, snap) {
-        if (snap.connectionState != ConnectionState.done) {
-          return const LoadingView();
-        }
-        if (snap.hasError) {
-          return ErrorView(
-              message: snap.error.toString(), onRetry: _refresh);
-        }
-        final (user, ringkasan, semua) = snap.data!;
-        final terakhir = semua.take(5).toList();
-        final top = [...ringkasan.pengeluaranPerKategori]
-          ..sort((a, b) => b.total.compareTo(a.total));
-        return RefreshIndicator(
-          color: AppColors.primary,
-          onRefresh: _tarikRefresh,
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              _header(context, user, ringkasan),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    final r = _ringkasan;
+    if (r == null) {
+      if (_error != null) return ErrorView(message: _error!, onRetry: _muat);
+      return const LoadingView();
+    }
+    final user = _user!;
+    final top = [...r.pengeluaranPerKategori]
+      ..sort((a, b) => b.total.compareTo(a.total));
+    return RefreshIndicator(
+      color: AppColors.primary,
+      onRefresh: _muat,
+      child: ListView(
+        controller: _scroll,
+        padding: EdgeInsets.zero,
+        children: [
+          _header(context, user, r),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Pengeluaran per Kategori',
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textDark)),
+                const SizedBox(height: 14),
+                if (top.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8),
+                    child: Text('Belum ada pengeluaran bulan ini.',
+                        style: TextStyle(color: AppColors.textGrey)),
+                  )
+                else
+                  Row(
+                    children: [
+                      for (final k in top.take(3)) ...[
+                        Expanded(child: _ubinKategori(k, r.totalKeluar)),
+                        const SizedBox(width: 12),
+                      ],
+                    ],
+                  ),
+                const SizedBox(height: 24),
+                Row(
                   children: [
-                    const Text('Pengeluaran per Kategori',
+                    const Text('Transaksi Terakhir',
                         style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: AppColors.textDark)),
-                    const SizedBox(height: 14),
-                    if (top.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8),
-                        child: Text('Belum ada pengeluaran bulan ini.',
-                            style: TextStyle(color: AppColors.textGrey)),
-                      )
-                    else
-                      Row(
-                        children: [
-                          for (final k in top.take(3)) ...[
-                            Expanded(child: _ubinKategori(k, ringkasan.totalKeluar)),
-                            const SizedBox(width: 12),
-                          ],
-                        ],
-                      ),
-                    const SizedBox(height: 24),
-                    Row(
-                      children: [
-                        const Text('Transaksi Terakhir',
-                            style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.textDark)),
-                        const Spacer(),
-                        InkWell(
-                          onTap: widget.onSeeAll,
-                          child: const Text('Lihat semua',
-                              style: TextStyle(
-                                  fontSize: 14, color: AppColors.textGrey)),
-                        ),
-                      ],
+                    const Spacer(),
+                    InkWell(
+                      onTap: widget.onSeeAll,
+                      child: const Text('Lihat semua',
+                          style: TextStyle(
+                              fontSize: 14, color: AppColors.textGrey)),
                     ),
-                    const SizedBox(height: 6),
-                    if (terakhir.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        child: Text(
-                            'Belum ada transaksi. Ketuk + untuk catat transaksi pertamamu.',
-                            style: TextStyle(color: AppColors.textGrey)),
-                      )
-                    else
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(26),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 6),
-                        child: Column(
-                          children: [
-                            for (final tx in terakhir)
-                              KartuTransaksi(
-                                  transaksi: tx,
-                                  onTap: () => widget.onOpenForm(tx)),
-                          ],
-                        ),
-                      ),
                   ],
                 ),
-              ),
-            ],
+                const SizedBox(height: 6),
+                if (_terakhir.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                        'Belum ada transaksi. Ketuk + untuk catat transaksi pertamamu.',
+                        style: TextStyle(color: AppColors.textGrey)),
+                  )
+                else
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(26),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 6),
+                    child: Column(
+                      children: [
+                        for (final tx in _terakhir)
+                          KartuTransaksi(
+                              transaksi: tx,
+                              onTap: () => widget.onOpenForm(tx)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 
@@ -234,7 +222,8 @@ class _BerandaPageState extends State<BerandaPage> {
             ],
           ),
           const SizedBox(height: 8),
-          Text(formatRupiah(nominal),
+          AngkaBeranimasi(
+              nilai: nominal,
               style: TextStyle(
                   fontSize: 17, fontWeight: FontWeight.w800, color: warna)),
         ],
@@ -276,7 +265,8 @@ class _BerandaPageState extends State<BerandaPage> {
                     const Text('Uang kamu tersisa',
                         style: TextStyle(color: Colors.white70, fontSize: 14)),
                     const SizedBox(height: 2),
-                    Text(formatRupiah(r.saldoTotal),
+                    AngkaBeranimasi(
+                        nilai: r.saldoTotal,
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 32,

@@ -185,7 +185,7 @@ Profil ← daftar baris + akun.
   ekstraksi di riwayat git, tidak dipakai aplikasi.
 - **Font**: Inter Variable woff2 (2 subset) → statis
   `assets/fonts/Inter-{400,500,600,700,800,900}.ttf`
-  (subset dengan cakupan 731 karakter — cukup untuk teks Indonesia).
+  (subset Latin terverifikasi lengkap ASCII A-Z/a-z/0-9; subset Latin Extended tidak digabung karena merge VarStore gagal - aksen langka dikorbankan, teks Indonesia ter-cover).
 - **Foto webp: 91 gambar ±1,5 MB** — foto produk/ilustrasi demo Kedai.
   **Tidak disalin** ke project: bukan aset yang relevan untuk aplikasi
   keuangan, dan foto raster tidak masuk akal dijadikan SVG. Inventarisnya

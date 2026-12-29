@@ -12,11 +12,13 @@ import '../widgets/state_view.dart';
 
 class TransaksiPage extends StatefulWidget {
   final ValueNotifier<int> refreshTick;
+  final ValueNotifier<int> scrollTopTick;
   final DateTime? initialBulan;
   final ValueChanged<Transaksi?> onOpenForm;
   const TransaksiPage({
     super.key,
     required this.refreshTick,
+    required this.scrollTopTick,
     this.initialBulan,
     required this.onOpenForm,
   });
@@ -27,44 +29,58 @@ class TransaksiPage extends StatefulWidget {
 class _TransaksiPageState extends State<TransaksiPage> {
   late DateTime _bulan;
   String? _kategori; // null = Semua
-  late Future<List<Transaksi>> _future;
+  List<Transaksi>? _data;
+  String? _error;
+  final ScrollController _scroll = ScrollController();
 
   @override
   void initState() {
     super.initState();
     final b = widget.initialBulan ?? DateTime.now();
     _bulan = DateTime(b.year, b.month);
-    widget.refreshTick.addListener(_refresh);
-    _future = _load();
+    widget.refreshTick.addListener(_muat);
+    widget.scrollTopTick.addListener(_keAtas);
+    _muat();
   }
 
   @override
   void dispose() {
-    widget.refreshTick.removeListener(_refresh);
+    widget.refreshTick.removeListener(_muat);
+    widget.scrollTopTick.removeListener(_keAtas);
+    _scroll.dispose();
     super.dispose();
   }
 
-  void _refresh() {
-    if (mounted) setState(() => _future = _load());
+  void _keAtas() {
+    if (_scroll.hasClients) {
+      _scroll.animateTo(0,
+          duration: const Duration(milliseconds: 300), curve: AppMotion.pegas);
+    }
   }
 
-  Future<void> _tarikRefresh() async {
-    _refresh();
+  Future<void> _muat() async {
     try {
-      await _future;
-    } catch (_) {}
-  }
-
-  Future<List<Transaksi>> _load() async {
-    try {
-      return await ApiService().getTransaksi(
+      final hasil = await ApiService().getTransaksi(
         bulan: bulanParam(_bulan),
         kategori: _kategori,
       );
+      if (!mounted) return;
+      setState(() {
+        _data = hasil;
+        _error = null;
+      });
     } catch (e) {
-      if (mounted && await tanganiErrorApi(context, e)) return const [];
-      rethrow;
+      if (mounted && await tanganiErrorApi(context, e)) return;
+      if (mounted) setState(() => _error = e.toString());
     }
+  }
+
+  void _gantiFilter() {
+    setState(() {
+      _data = null;
+      _error = null;
+    });
+    _muat();
   }
 
   @override
@@ -85,10 +101,10 @@ class _TransaksiPageState extends State<TransaksiPage> {
                 const Spacer(),
                 BulanPickerButton(
                   value: _bulan,
-                  onChanged: (d) => setState(() {
+                  onChanged: (d) {
                     _bulan = DateTime(d.year, d.month);
-                    _future = _load();
-                  }),
+                    _gantiFilter();
+                  },
                 ),
               ],
             ),
@@ -106,80 +122,75 @@ class _TransaksiPageState extends State<TransaksiPage> {
                   return TeksChip(
                     label: 'Semua',
                     selected: _kategori == null,
-                    onTap: () => setState(() {
+                    onTap: () {
                       _kategori = null;
-                      _future = _load();
-                    }),
+                      _gantiFilter();
+                    },
                   );
                 }
                 final info = semuaKategori[i - 1];
                 return TeksChip(
                   label: info.label,
                   selected: _kategori == info.value,
-                  onTap: () => setState(() {
+                  onTap: () {
                     _kategori = info.value;
-                    _future = _load();
-                  }),
+                    _gantiFilter();
+                  },
                 );
               },
             ),
           ),
           const SizedBox(height: 10),
-          Expanded(
-            child: FutureBuilder<List<Transaksi>>(
-              future: _future,
-              builder: (context, snap) {
-                if (snap.connectionState != ConnectionState.done) {
-                  return const LoadingView();
-                }
-                if (snap.hasError) {
-                  return ErrorView(
-                      message: snap.error.toString(), onRetry: _refresh);
-                }
-                final data = snap.data ?? const [];
-                if (data.isEmpty) {
-                  return RefreshIndicator(
-                    color: AppColors.primary,
-                    onRefresh: _tarikRefresh,
-                    child: ListView(
-                      children: const [
-                        SizedBox(height: 160),
-                        EmptyView(message: 'Belum ada transaksi.'),
-                      ],
-                    ),
-                  );
-                }
-                return RefreshIndicator(
-                  color: AppColors.primary,
-                  onRefresh: _tarikRefresh,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(26),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: ListView.separated(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 6, horizontal: 16),
-                        itemCount: data.length,
-                        separatorBuilder: (_, _) => const Padding(
-                          padding: EdgeInsets.only(left: 45),
-                          child: Divider(height: 1, color: AppColors.divider),
-                        ),
-                        itemBuilder: (_, i) => KartuTransaksi(
-                          transaksi: data[i],
-                          onTap: () => widget.onOpenForm(data[i]),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
+          Expanded(child: _isi()),
+        ],
+      ),
+    );
+  }
+
+  Widget _isi() {
+    final data = _data;
+    if (data == null) {
+      if (_error != null) return ErrorView(message: _error!, onRetry: _muat);
+      return const LoadingView();
+    }
+    if (data.isEmpty) {
+      return RefreshIndicator(
+        color: AppColors.primary,
+        onRefresh: _muat,
+        child: ListView(
+          controller: _scroll,
+          children: const [
+            SizedBox(height: 160),
+            EmptyView(message: 'Belum ada transaksi.'),
+          ],
+        ),
+      );
+    }
+    return RefreshIndicator(
+      color: AppColors.primary,
+      onRefresh: _muat,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(26),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: ListView.separated(
+            controller: _scroll,
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+            itemCount: data.length,
+            separatorBuilder: (_, _) => const Padding(
+              padding: EdgeInsets.only(left: 45),
+              child: Divider(height: 1, color: AppColors.divider),
+            ),
+            itemBuilder: (_, i) => KartuTransaksi(
+              transaksi: data[i],
+              onTap: () => widget.onOpenForm(data[i]),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
