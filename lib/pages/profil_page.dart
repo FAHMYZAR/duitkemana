@@ -147,8 +147,14 @@ class _ProfilPageState extends State<ProfilPage> {
           child: Container(
             width: 96,
             height: 96,
-            decoration: BoxDecoration(
-                color: context.t.primary, shape: BoxShape.circle),
+            decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+                  ),
+                ),
             alignment: Alignment.center,
             child: Text(inisial,
                 style: const TextStyle(

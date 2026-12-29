@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../widgets/app_button.dart';
+import '../widgets/langit.dart';
 import '../core/theme.dart';
 import '../pages/home_page.dart';
 import '../pages/register_page.dart';
@@ -57,7 +58,10 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      body: Stack(
+        children: [
+          const LangitMalam(),
+          SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Column(
@@ -168,6 +172,8 @@ class _LoginPageState extends State<LoginPage> {
             ],
           ),
         ),
+      ),
+        ],
       ),
     );
   }

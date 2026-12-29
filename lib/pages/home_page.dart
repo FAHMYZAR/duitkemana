@@ -9,6 +9,7 @@ import 'laporan_page.dart';
 import 'profil_page.dart';
 import 'transaksi_page.dart';
 import '../widgets/bottom_nav.dart';
+import '../widgets/app_icon.dart';
 
 /// Shell utama dengan PageView 4 halaman:
 /// 0 Beranda, 1 Transaksi, 2 Laporan, 3 Profil.
@@ -81,7 +82,7 @@ class _HomePageState extends State<HomePage> {
             content: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.check, color: Colors.white, size: 18),
+                AppIcon(name: 'f-check', size: 18, color: Colors.white),
                 SizedBox(width: 8),
                 Text('Transaksi tersimpan'),
               ],

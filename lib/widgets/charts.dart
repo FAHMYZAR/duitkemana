@@ -37,20 +37,22 @@ class MiniDonut extends StatelessWidget {
 /// Pie chart kategori (Laporan) digambar manual, tanpa library chart.
 class PieKategori extends StatelessWidget {
   final List<KategoriTotal> data;
+  final Color? warnaKosong;
   final double size;
-  const PieKategori({super.key, required this.data, this.size = 150});
+  const PieKategori({super.key, required this.data, this.size = 150, this.warnaKosong});
 
   @override
   Widget build(BuildContext context) => SizedBox(
         width: size,
         height: size,
-        child: CustomPaint(painter: _PiePainter(data)),
+        child: CustomPaint(painter: _PiePainter(data, warnaKosong)),
       );
 }
 
 class _PiePainter extends CustomPainter {
   final List<KategoriTotal> data;
-  _PiePainter(this.data);
+  _PiePainter(this.data, this.kosong);
+  final Color? kosong;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -63,16 +65,21 @@ class _PiePainter extends CustomPainter {
         radius,
         Paint()
           ..style = PaintingStyle.fill
-          ..color = const Color(0xFFE4E9F0),
+          ..color = kosong ?? const Color(0x1F767680),
       );
       return;
     }
     var start = -math.pi / 2;
     for (final d in data) {
       final sweep = d.total / total * 2 * math.pi;
+      final info = kategoriOf(d.kategori);
       final paint = Paint()
         ..style = PaintingStyle.fill
-        ..color = kategoriOf(d.kategori).color;
+        ..shader = LinearGradient(
+          colors: [info.gradA, info.gradB],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ).createShader(Rect.fromCircle(center: center, radius: radius));
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: radius),
         start,

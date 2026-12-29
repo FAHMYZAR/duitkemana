@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import '../core/theme.dart';
+import 'app_icon.dart';
 
 /// Nav bawah melayang 5 slot gaya `.menu-bawah` Kedai-Fahmyzzx:
 /// Beranda | Transaksi | Tambah | Laporan | Profil.
@@ -28,8 +29,8 @@ class AppBottomNav extends StatelessWidget {
     return 3 + (page - 2);
   }
 
-  Widget _tab(AppTokens t, int page, String label, IconData outline,
-      IconData filled, double pageFloat) {
+  Widget _tab(AppTokens t, String label, Widget Function(Color) ikonAktif,
+      Widget Function(Color) ikonTidakAktif, double pageFloat, int page) {
     final activity = (1 - (pageFloat - page).abs()).clamp(0.0, 1.0);
     final warna = Color.lerp(t.textGrey, t.biruTeks, activity)!;
     final terisi = activity > 0.5;
@@ -46,8 +47,9 @@ class AppBottomNav extends StatelessWidget {
                 opacity: anim,
                 child: ScaleTransition(scale: anim, child: child),
               ),
-              child: Icon(terisi ? filled : outline,
-                  key: ValueKey(terisi), size: 23, color: warna),
+              child: KeyedSubtree(
+                  key: ValueKey(terisi),
+                  child: terisi ? ikonAktif(warna) : ikonTidakAktif(warna)),
             ),
             const SizedBox(height: 2),
             Text(label,
@@ -78,7 +80,7 @@ class AppBottomNav extends StatelessWidget {
             child: const SizedBox(
               width: 48,
               height: 48,
-              child: Icon(Icons.add, color: Colors.white, size: 26),
+              child: AppIcon(name: 'i-add', size: 26, color: Colors.white),
             ),
           ),
         ),
@@ -133,18 +135,23 @@ class AppBottomNav extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              _tab(context.t, 0, 'Beranda',
-                                  Icons.home_outlined, Icons.home, pageFloat),
-                              _tab(context.t, 1, 'Transaksi',
-                                  Icons.receipt_long_outlined,
-                                  Icons.receipt_long, pageFloat),
+                              _tab(context.t, 'Beranda',
+                                  (c) => AppIcon(name: 'f-home', size: 23, color: c),
+                                  (c) => Icon(Icons.home_outlined, size: 23, color: c),
+                                  pageFloat, 0),
+                              _tab(context.t, 'Transaksi',
+                                  (c) => AppIcon(name: 'f-struk', size: 23, color: c),
+                                  (c) => AppIcon(name: 'i-list', size: 23, color: c),
+                                  pageFloat, 1),
                               _tambah(context.t),
-                              _tab(context.t, 2, 'Laporan',
-                                  Icons.bar_chart_outlined, Icons.bar_chart,
-                                  pageFloat),
-                              _tab(context.t, 3, 'Profil',
-                                  Icons.person_outline, Icons.person,
-                                  pageFloat),
+                              _tab(context.t, 'Laporan',
+                                  (c) => AppIcon(name: 'f-chart', size: 23, color: c),
+                                  (c) => AppIcon(name: 'i-chart', size: 23, color: c),
+                                  pageFloat, 2),
+                              _tab(context.t, 'Profil',
+                                  (c) => AppIcon(name: 'f-user', size: 23, color: c),
+                                  (c) => AppIcon(name: 'i-user', size: 23, color: c),
+                                  pageFloat, 3),
                             ],
                           ),
                         ],

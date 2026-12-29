@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../core/theme.dart';
 import '../widgets/app_button.dart';
+import '../widgets/langit.dart';
 import '../services/api_service.dart';
 import '../services/auth_service.dart';
 import 'home_page.dart';
@@ -69,7 +71,10 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      body: Stack(
+        children: [
+          const LangitMalam(),
+          SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Column(
@@ -85,19 +90,10 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
               const SizedBox(height: 8),
               Center(
-                child: Container(
+                child: SvgPicture.asset(
+                  'assets/logo/app-icon.svg',
                   width: 92,
                   height: 92,
-                  decoration: BoxDecoration(
-                    color: context.t.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text('Rp',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 36,
-                          fontWeight: FontWeight.w800)),
                 ),
               ),
               const SizedBox(height: 18),
@@ -184,6 +180,8 @@ class _RegisterPageState extends State<RegisterPage> {
             ],
           ),
         ),
+      ),
+        ],
       ),
     );
   }

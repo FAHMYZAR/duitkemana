@@ -7,6 +7,7 @@ import '../models/transaksi.dart';
 import '../services/api_service.dart';
 import '../services/auth_guard.dart';
 import '../widgets/app_button.dart';
+import '../widgets/app_icon.dart';
 import '../widgets/kategori_chip.dart';
 
 /// Buka form tambah/edit sebagai modal bottom sheet (gaya `.lembar` Kedai:
@@ -529,9 +530,7 @@ class _FormBodyState extends State<_FormBody> {
                                               fontSize: 15,
                                               color: context.t.textDark)),
                                       const Spacer(),
-                                      Icon(
-                                          Icons.calendar_month_outlined,
-                                          color: context.t.textGrey),
+                                      AppIcon(name: 'i-calendar', size: 22, color: context.t.textGrey),
                                     ],
                                   ),
                                 ),

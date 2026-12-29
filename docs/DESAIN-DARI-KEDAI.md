@@ -208,6 +208,18 @@ Profil ← daftar baris + akun.
   terpilih permukaan putih berbayang. Logo login memakai animasi
   `letup` (scale .6→1, kurva lenting, 600ms) seperti `.objek` di akun.
 - `lib/widgets/app_icon.dart`: render ikon SVG sprite dengan tint.
+- Tekstur objek ala Kedai: ubin kategori memakai gradasi `.ubin` persis
+  (#6d9bff→#1d55f0 dst) dengan kilau atas dan bayangan warna; pie chart
+  memakai shader gradasi yang sama; header Beranda/Laporan bergradasi
+  token biru + orb glow putih; login/daftar berlatar langit malam
+  `.langit.malam` (gradasi #070f29→#16285a→#28438f, bulan `f3f6ff`
+  dengan glow #b8c9ff66, awan opacity 0.16, bintang).
+- Ikon nav memakai sprite Kedai: aktif filled (`f-home`, `f-struk`,
+  `f-chart`, `f-user`), nonaktif outline (`i-list`, `i-chart`, `i-user`;
+  Beranda outline memakai Material karena sprite tidak menyediakan
+  ikon rumah garis), tambah `i-add`. Ikon kalender, centang snackbar,
+  alert, refresh, dan inbox juga dari sprite (`i-calendar`, `f-check`,
+  `i-alert`, `i-refresh`, `i-inbox`).
 - Warna ubin kategori mengikuti gradasi `.ubin` (seksi 3).
 - **Mode gelap adalah tema default aplikasi** (`themeMode: ThemeMode.dark`
   di `main.dart`, mengikuti `data-tema="gelap"` bawaan Kedai). Semua

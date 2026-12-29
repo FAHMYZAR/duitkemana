@@ -82,7 +82,11 @@ class _LaporanPageState extends State<LaporanPage> {
       children: [
         Container(
           decoration: BoxDecoration(
-            color: context.t.primary,
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+            ),
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(32),
               bottomRight: Radius.circular(32),
@@ -90,7 +94,12 @@ class _LaporanPageState extends State<LaporanPage> {
           ),
           padding: EdgeInsets.fromLTRB(
               20, MediaQuery.of(context).padding.top + 20, 20, 22),
-          child: Column(
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            children: [
+              Positioned(top: -60, right: -40, child: _orb(160, 0.12)),
+              Positioned(bottom: -70, left: -30, child: _orb(130, 0.07)),
+              Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Laporan Keuangan',
@@ -114,6 +123,8 @@ class _LaporanPageState extends State<LaporanPage> {
                   ],
                 ),
               ),
+            ],
+          ),
             ],
           ),
         ),
@@ -171,7 +182,7 @@ class _LaporanPageState extends State<LaporanPage> {
                     Column(
                       children: [
                         SizedBox(height: 24),
-                        Center(child: PieKategori(data: [])),
+                        Center(child: PieKategori(data: [], warnaKosong: context.t.tekan)),
                         SizedBox(height: 12),
                         Center(
                           child: Text('Belum ada data',
@@ -302,6 +313,20 @@ class _LaporanPageState extends State<LaporanPage> {
       ),
     );
   }
+
+  Widget _orb(double size, double alpha) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              Colors.white.withValues(alpha: alpha),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      );
 
   Widget _segmen(String label, bool aktif, VoidCallback onTap) {
     return Expanded(

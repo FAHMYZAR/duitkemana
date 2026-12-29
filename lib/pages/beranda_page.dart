@@ -231,6 +231,20 @@ class _BerandaPageState extends State<BerandaPage> {
     );
   }
 
+  Widget _orb(double size, double alpha) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              Colors.white.withValues(alpha: alpha),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      );
+
   Widget _header(BuildContext context, User user, Ringkasan r) {
     final namaDepan = user.nama.trim().split(' ').first;
     final inisial = user.nama.trim().isEmpty
@@ -238,15 +252,24 @@ class _BerandaPageState extends State<BerandaPage> {
         : user.nama.trim()[0].toUpperCase();
     return Container(
       decoration: BoxDecoration(
-        color: context.t.primary,
-        borderRadius: BorderRadius.only(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [context.t.primary, context.t.primaryDark],
+        ),
+        borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(32),
           bottomRight: Radius.circular(32),
         ),
       ),
+      clipBehavior: Clip.antiAlias,
       padding: EdgeInsets.fromLTRB(
           20, MediaQuery.of(context).padding.top + 20, 20, 20),
-      child: Column(
+      child: Stack(
+        children: [
+          Positioned(top: -70, right: -50, child: _orb(180, 0.14)),
+          Positioned(bottom: -80, left: -40, child: _orb(150, 0.08)),
+          Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -304,6 +327,8 @@ class _BerandaPageState extends State<BerandaPage> {
           const SizedBox(height: 14),
           Text(bulanLabel(DateTime.now()),
               style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            ],
+          ),
         ],
       ),
     );

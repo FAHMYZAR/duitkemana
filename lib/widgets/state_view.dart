@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/theme.dart';
+import 'app_icon.dart';
 
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
@@ -19,8 +20,7 @@ class ErrorView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.error_outline,
-                  size: 48, color: context.t.expense),
+              AppIcon(name: 'i-alert', size: 48, color: context.t.expense),
               const SizedBox(height: 12),
               Text(message,
                   textAlign: TextAlign.center,
@@ -28,11 +28,12 @@ class ErrorView extends StatelessWidget {
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh),
-                label: Text('Coba Lagi'),
+                icon: AppIcon(
+                    name: 'i-refresh', size: 18, color: context.t.biruTeks),
+                label: const Text('Coba Lagi'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: context.t.primary,
-                  side: BorderSide(color: context.t.primary),
+                  foregroundColor: context.t.biruTeks,
+                  side: BorderSide(color: context.t.biruTeks),
                   minimumSize: Size.zero,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -48,8 +49,7 @@ class ErrorView extends StatelessWidget {
 
 class EmptyView extends StatelessWidget {
   final String message;
-  final IconData icon;
-  const EmptyView({super.key, required this.message, this.icon = Icons.inbox_outlined});
+  const EmptyView({super.key, required this.message});
   @override
   Widget build(BuildContext context) => Center(
         child: Padding(
@@ -57,11 +57,12 @@ class EmptyView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 48, color: context.t.textGrey),
+              AppIcon(name: 'i-inbox', size: 48, color: context.t.samar),
               const SizedBox(height: 12),
               Text(message,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: context.t.textGrey, fontSize: 15)),
+                  style:
+                      TextStyle(color: context.t.textGrey, fontSize: 15)),
             ],
           ),
         ),
