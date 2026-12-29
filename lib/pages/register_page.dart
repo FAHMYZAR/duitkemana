@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/theme.dart';
+import '../widgets/app_button.dart';
 import '../services/api_service.dart';
 import '../services/auth_service.dart';
 import 'home_page.dart';
@@ -160,15 +161,10 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               ],
               const SizedBox(height: 24),
-              ElevatedButton(
+              AppButton(
+                label: 'Daftar',
                 onPressed: _loading ? null : _daftar,
-                child: _loading
-                    ? const SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(
-                            color: Colors.white, strokeWidth: 2.5))
-                    : const Text('Daftar'),
+                loading: _loading,
               ),
               const SizedBox(height: 16),
               Row(

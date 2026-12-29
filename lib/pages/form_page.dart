@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../models/transaksi.dart';
 import '../services/api_service.dart';
 import '../services/auth_guard.dart';
+import '../widgets/app_button.dart';
 import '../widgets/kategori_chip.dart';
 
 class FormTransaksiPage extends StatefulWidget {
@@ -313,36 +314,18 @@ class _FormTransaksiPageState extends State<FormTransaksiPage> {
               ),
             ),
             const SizedBox(height: 28),
-            ElevatedButton(
+            AppButton(
+              label: 'Simpan',
               onPressed: busy ? null : _simpan,
-              child: _submitting
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                          color: Colors.white, strokeWidth: 2.5))
-                  : const Text('Simpan'),
+              loading: _submitting,
             ),
             if (_edit) ...[
               const SizedBox(height: 12),
-              OutlinedButton(
+              AppButton(
+                label: 'Hapus',
+                variant: AppButtonVariant.bahaya,
                 onPressed: busy ? null : _hapus,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.expense,
-                  side: const BorderSide(color: AppColors.expense),
-                  minimumSize: const Size(double.infinity, 52),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16)),
-                  textStyle: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w700),
-                ),
-                child: _deleting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                            color: AppColors.expense, strokeWidth: 2.5))
-                    : const Text('Hapus'),
+                loading: _deleting,
               ),
             ],
           ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../widgets/app_button.dart';
 import '../core/theme.dart';
 import '../pages/home_page.dart';
 import '../pages/register_page.dart';
@@ -64,10 +65,19 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const SizedBox(height: 32),
               Center(
-                child: SvgPicture.asset(
-                  'assets/logo/app-icon.svg',
-                  width: 112,
-                  height: 112,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(milliseconds: 600),
+                  curve: AppMotion.lenting,
+                  builder: (context, v, child) => Opacity(
+                    opacity: v.clamp(0, 1),
+                    child: Transform.scale(scale: 0.6 + 0.4 * v, child: child),
+                  ),
+                  child: SvgPicture.asset(
+                    'assets/logo/app-icon.svg',
+                    width: 112,
+                    height: 112,
+                  ),
                 ),
               ),
               const SizedBox(height: 20),
@@ -127,15 +137,10 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ],
               const SizedBox(height: 24),
-              ElevatedButton(
+              AppButton(
+                label: 'Masuk',
                 onPressed: _loading ? null : _masuk,
-                child: _loading
-                    ? const SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(
-                            color: Colors.white, strokeWidth: 2.5))
-                    : const Text('Masuk'),
+                loading: _loading,
               ),
               const SizedBox(height: 16),
               Row(

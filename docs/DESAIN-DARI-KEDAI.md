@@ -197,6 +197,13 @@ Profil ← daftar baris + akun.
   (pegas & lenting persis cubic-bezier sumber), font Inter.
 - `lib/widgets/bottom_nav.dart`: nav bawah melayang gaya `.menu-bawah`
   (kaca blur 22, pill indikator meluncur 500ms `lenting`).
+- `lib/widgets/app_button.dart`: replika `.tombol` (pill 99px, tinggi 50,
+  weight 600, tekan scale .96 kurva pegas, varian utama/kedua/bahaya/halus,
+  disabled opacity .42, spinner loading gaya `.jalan`). Dipakai di login,
+  daftar, form simpan/hapus.
+- Chip kategori & filter gaya `.tab`: belum dipilih isian abu transparan,
+  terpilih permukaan putih berbayang. Logo login memakai animasi
+  `letup` (scale .6→1, kurva lenting, 600ms) seperti `.objek` di akun.
 - `lib/widgets/app_icon.dart`: render ikon SVG sprite dengan tint.
 - Warna ubin kategori mengikuti gradasi `.ubin` (seksi 3).
 - Mode gelap penuh belum diaktifkan: halaman masih memakai konstanta

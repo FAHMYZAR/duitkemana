@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import '../core/categories.dart';
 import '../core/theme.dart';
 
-/// Chip kategori untuk filter (teks saja) dan form (dengan ikon).
+/// Chip gaya `.tab` Kedai: belum dipilih = isian abu transparan,
+/// dipilih = permukaan putih dengan bayangan lembut dan teks tegas.
 class KategoriChip extends StatelessWidget {
   final KategoriInfo info;
   final bool selected;
@@ -19,36 +20,34 @@ class KategoriChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.primary : Colors.white,
-      borderRadius: BorderRadius.circular(24),
+      color: selected ? AppColors.surface : AppColors.isiAbu,
+      elevation: selected ? 1.5 : 0,
+      shadowColor: Colors.black.withValues(alpha: 0.12),
+      borderRadius: BorderRadius.circular(99),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(99),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(99),
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.divider,
+              color: selected ? Colors.transparent : AppColors.divider,
             ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (withIcon) ...[
-                Icon(
-                  info.icon,
-                  size: 18,
-                  color: selected ? Colors.white : info.color,
-                ),
+                Icon(info.icon, size: 18, color: info.color),
                 const SizedBox(width: 8),
               ],
               Text(
                 info.label,
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? Colors.white : AppColors.primary,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  color: AppColors.textDark,
                 ),
               ),
             ],
@@ -59,7 +58,7 @@ class KategoriChip extends StatelessWidget {
   }
 }
 
-/// Chip teks polos untuk filter "Semua" dsb.
+/// Chip teks polos untuk filter "Semua" dsb, gaya `.tab` yang sama.
 class TeksChip extends StatelessWidget {
   final String label;
   final bool selected;
@@ -74,7 +73,9 @@ class TeksChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.primary : Colors.white,
+      color: selected ? AppColors.surface : AppColors.isiAbu,
+      elevation: selected ? 1.5 : 0,
+      shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
@@ -84,15 +85,15 @@ class TeksChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.divider,
+              color: selected ? Colors.transparent : AppColors.divider,
             ),
           ),
           child: Text(
             label,
             style: TextStyle(
               fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: selected ? Colors.white : AppColors.primary,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+              color: AppColors.textDark,
             ),
           ),
         ),
