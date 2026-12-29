@@ -176,10 +176,13 @@ Profil ← daftar baris + akun.
   shield, key, doc, mail, lock, monitor, check, settings, alert, bell,
   palette, text, menu, more, tag, badge, spark, help, chart, moon, keluar,
   kasir, struk, kotak, qr, hati). Dirender lewat `flutter_svg` dengan tint.
-- **Logo**: `assets/logo/app-icon.svg` (ikon aplikasi 400×400: kotak
-  membulat gradasi teal gelap + markah Fahmyzzx), `fahmyzzx-mark.svg`
-  (markah 294×226 gradasi teal `#058176→#1cccb8`, aksen `#97fff8→#13d4bb`),
-  `apple-touch-icon.png` (16 KB).
+- **Logo aplikasi (dibuat khusus DuitKemana, bukan markah Kedai)**:
+  `assets/logo/app-icon.svg` — kotak membulat 400×400 gradasi biru Kedai
+  (`#2f7bff→#2563eb→#1d4ed8`), markah pin tujuan putih berisi koin biru
+  dengan panah turun (uang menuju tujuan), plus `duitkemana-mark.svg`
+  versi transparan. PNG yang sama dirender ke mipmap launcher Android
+  (48–192px). Markah Fahmyzzx dari HTML hanya disimpan sebagai referensi
+  ekstraksi di riwayat git, tidak dipakai aplikasi.
 - **Font**: Inter Variable woff2 (2 subset) → statis
   `assets/fonts/Inter-{400,500,600,700,800,900}.ttf`
   (subset dengan cakupan 731 karakter — cukup untuk teks Indonesia).
