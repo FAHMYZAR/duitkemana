@@ -20,6 +20,8 @@ class DuitKemanaApp extends StatelessWidget {
       title: 'Duit Kemana',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.dark,
       home: hasToken ? const HomePage() : const LoginPage(),
     );
   }

@@ -74,7 +74,7 @@ class _HomePageState extends State<HomePage> {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             margin: const EdgeInsets.fromLTRB(16, 0, 16, 96),
-            backgroundColor: AppColors.textDark,
+            backgroundColor: context.t.textDark,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(99)),
             duration: const Duration(seconds: 2),

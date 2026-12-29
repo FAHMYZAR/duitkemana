@@ -25,7 +25,7 @@ Future<bool?> tampilkanFormSheet(BuildContext context,
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(36)),
         child: Container(
-          color: AppColors.bg,
+          color: context.t.bg,
           child: Column(
             children: [
               Padding(
@@ -34,7 +34,7 @@ Future<bool?> tampilkanFormSheet(BuildContext context,
                   width: 36,
                   height: 5,
                   decoration: BoxDecoration(
-                    color: AppColors.samar,
+                    color: context.t.samar,
                     borderRadius: BorderRadius.circular(99),
                   ),
                 ),
@@ -74,8 +74,8 @@ class _FormTransaksiPageState extends State<FormTransaksiPage> {
             ? 'Edit Transaksi'
             : 'Tambah Transaksi'),
         leading: IconButton(
-          icon: const Icon(Icons.chevron_left,
-              color: AppColors.primary, size: 28),
+          icon: Icon(Icons.chevron_left,
+              color: context.t.primary, size: 28),
           onPressed: () => _key.currentState?.mintaTutup(),
         ),
       ),
@@ -180,10 +180,10 @@ class _FormBodyState extends State<_FormBody> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Lanjut mengisi')),
+              child: Text('Lanjut mengisi')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.expense),
+            style: TextButton.styleFrom(foregroundColor: context.t.expense),
             child: const Text('Buang'),
           ),
         ],
@@ -276,10 +276,10 @@ class _FormBodyState extends State<_FormBody> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Batal')),
+              child: Text('Batal')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.expense),
+            style: TextButton.styleFrom(foregroundColor: context.t.expense),
             child: const Text('Hapus'),
           ),
         ],
@@ -310,7 +310,7 @@ class _FormBodyState extends State<_FormBody> {
   }
 
   Widget _label(String t) => Text(t,
-      style: const TextStyle(fontSize: 14, color: AppColors.textGrey));
+      style: TextStyle(fontSize: 14, color: context.t.textGrey));
 
   Widget _segmenTipe() {
     final keluarAktif = _tipe == 'keluar';
@@ -320,7 +320,7 @@ class _FormBodyState extends State<_FormBody> {
         return Container(
           height: 52,
           decoration: BoxDecoration(
-            color: AppColors.isiAbu,
+            color: context.t.isiAbu,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Stack(
@@ -330,11 +330,11 @@ class _FormBodyState extends State<_FormBody> {
                 top: 4,
                 bottom: 4,
                 width: slotW,
-                duration: const Duration(milliseconds: 300),
+                duration: Duration(milliseconds: 300),
                 curve: AppMotion.pegas,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: keluarAktif ? AppColors.expense : AppColors.income,
+                    color: keluarAktif ? context.t.expense : context.t.income,
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
@@ -362,7 +362,7 @@ class _FormBodyState extends State<_FormBody> {
               style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: aktif ? Colors.white : AppColors.textGrey)),
+                  color: aktif ? Colors.white : context.t.textGrey)),
         ),
       ),
     );
@@ -385,13 +385,13 @@ class _FormBodyState extends State<_FormBody> {
               child: Row(
                 children: [
                   Text(_edit ? 'Edit Transaksi' : 'Tambah Transaksi',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.textDark)),
+                          color: context.t.textDark)),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.close, color: AppColors.textGrey),
+                    icon: Icon(Icons.close, color: context.t.textGrey),
                     onPressed: mintaTutup,
                   ),
                 ],
@@ -411,27 +411,27 @@ class _FormBodyState extends State<_FormBody> {
                     focusNode: _fokus,
                     keyboardType: TextInputType.number,
                     autofocus: !widget.embedded && !_edit,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textDark),
+                        color: context.t.textDark),
                     decoration: InputDecoration(
                       hintText: '0',
                       prefixText: 'Rp ',
-                      prefixStyle: const TextStyle(
+                      prefixStyle: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.textDark),
+                          color: context.t.textDark),
                       filled: false,
-                      enabledBorder: const UnderlineInputBorder(
+                      enabledBorder: UnderlineInputBorder(
                           borderSide:
-                              BorderSide(color: AppColors.primary, width: 2)),
-                      focusedBorder: const UnderlineInputBorder(
+                              BorderSide(color: context.t.primary, width: 2)),
+                      focusedBorder: UnderlineInputBorder(
                           borderSide:
-                              BorderSide(color: AppColors.primary, width: 2)),
-                      border: const UnderlineInputBorder(
+                              BorderSide(color: context.t.primary, width: 2)),
+                      border: UnderlineInputBorder(
                           borderSide:
-                              BorderSide(color: AppColors.primary, width: 2)),
+                              BorderSide(color: context.t.primary, width: 2)),
                     ),
                     onChanged: _formatNominal,
                   ),
@@ -468,17 +468,17 @@ class _FormBodyState extends State<_FormBody> {
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Row(
                         children: [
-                          const Text('Detail opsional',
+                          Text('Detail opsional',
                               style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.biruTeks)),
+                                  color: context.t.biruTeks)),
                           const Spacer(),
                           AnimatedRotation(
                             turns: _detailTerbuka ? 0.5 : 0,
                             duration: const Duration(milliseconds: 200),
-                            child: const Icon(Icons.expand_more,
-                                color: AppColors.biruTeks),
+                            child: Icon(Icons.expand_more,
+                                color: context.t.biruTeks),
                           ),
                         ],
                       ),
@@ -514,9 +514,9 @@ class _FormBodyState extends State<_FormBody> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16),
                                   decoration: BoxDecoration(
-                                    color: AppColors.surface,
+                                    color: context.t.surface,
                                     border: Border.all(
-                                        color: AppColors.divider),
+                                        color: context.t.divider),
                                     borderRadius: BorderRadius.circular(
                                         AppRadii.field),
                                   ),
@@ -525,13 +525,13 @@ class _FormBodyState extends State<_FormBody> {
                                       Text(
                                           formatTanggal(
                                               tanggalKirim(_tanggal)),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 15,
-                                              color: AppColors.textDark)),
+                                              color: context.t.textDark)),
                                       const Spacer(),
-                                      const Icon(
+                                      Icon(
                                           Icons.calendar_month_outlined,
-                                          color: AppColors.textGrey),
+                                          color: context.t.textGrey),
                                     ],
                                   ),
                                 ),
@@ -545,9 +545,9 @@ class _FormBodyState extends State<_FormBody> {
             ),
           ),
           Container(
-            decoration: const BoxDecoration(
-              color: AppColors.bg,
-              border: Border(top: BorderSide(color: AppColors.divider)),
+            decoration: BoxDecoration(
+              color: context.t.bg,
+              border: Border(top: BorderSide(color: context.t.divider)),
             ),
             padding: EdgeInsets.fromLTRB(
                 20,

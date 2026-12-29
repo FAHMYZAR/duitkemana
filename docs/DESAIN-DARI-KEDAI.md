@@ -209,9 +209,12 @@ Profil ← daftar baris + akun.
   `letup` (scale .6→1, kurva lenting, 600ms) seperti `.objek` di akun.
 - `lib/widgets/app_icon.dart`: render ikon SVG sprite dengan tint.
 - Warna ubin kategori mengikuti gradasi `.ubin` (seksi 3).
-- Mode gelap penuh belum diaktifkan: halaman masih memakai konstanta
-  `AppColors` terang; aktivasi tema gelap butuh audit warna hardcoded
-  per halaman (langkah berikutnya, terpisah dari rombakan tampilan terang).
+- **Mode gelap adalah tema default aplikasi** (`themeMode: ThemeMode.dark`
+  di `main.dart`, mengikuti `data-tema="gelap"` bawaan Kedai). Semua
+  warna halaman memakai token konteks `context.t` (`AppTokens`), dan
+  kartu yang sebelumnya putih kini memakai permukaan tema
+  (`#1c1c1e` di gelap). Tema terang tetap tersedia penuh di
+  `AppTheme.light`.
 - Verifikasi visual per piksel terhadap HTML belum dilakukan: screenshot
   headless gagal dibuat di mesin ini (Firefox headless tidak menghasilkan
   file), jadi acuan presisi saat ini adalah aturan CSS di atas. Kirim

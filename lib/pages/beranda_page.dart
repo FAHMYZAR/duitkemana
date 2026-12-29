@@ -89,13 +89,13 @@ class _BerandaPageState extends State<BerandaPage> {
     final r = _ringkasan;
     if (r == null) {
       if (_error != null) return ErrorView(message: _error!, onRetry: _muat);
-      return const LoadingView();
+      return LoadingView();
     }
     final user = _user!;
     final top = [...r.pengeluaranPerKategori]
       ..sort((a, b) => b.total.compareTo(a.total));
     return RefreshIndicator(
-      color: AppColors.primary,
+      color: context.t.primary,
       onRefresh: _muat,
       child: ListView(
         controller: _scroll,
@@ -107,17 +107,17 @@ class _BerandaPageState extends State<BerandaPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Pengeluaran per Kategori',
+                Text('Pengeluaran per Kategori',
                     style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textDark)),
+                        color: context.t.textDark)),
                 const SizedBox(height: 14),
                 if (top.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Text('Belum ada pengeluaran bulan ini.',
-                        style: TextStyle(color: AppColors.textGrey)),
+                        style: TextStyle(color: context.t.textGrey)),
                   )
                 else
                   Row(
@@ -131,32 +131,32 @@ class _BerandaPageState extends State<BerandaPage> {
                 const SizedBox(height: 24),
                 Row(
                   children: [
-                    const Text('Transaksi Terakhir',
+                    Text('Transaksi Terakhir',
                         style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textDark)),
+                            color: context.t.textDark)),
                     const Spacer(),
                     InkWell(
                       onTap: widget.onSeeAll,
-                      child: const Text('Lihat semua',
+                      child: Text('Lihat semua',
                           style: TextStyle(
-                              fontSize: 14, color: AppColors.textGrey)),
+                              fontSize: 14, color: context.t.textGrey)),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 if (_terakhir.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
                     child: Text(
                         'Belum ada transaksi. Ketuk + untuk catat transaksi pertamamu.',
-                        style: TextStyle(color: AppColors.textGrey)),
+                        style: TextStyle(color: context.t.textGrey)),
                   )
                 else
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.t.surface,
                       borderRadius: BorderRadius.circular(26),
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -185,9 +185,9 @@ class _BerandaPageState extends State<BerandaPage> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.t.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(color: context.t.divider),
       ),
       child: Column(
         children: [
@@ -196,7 +196,7 @@ class _BerandaPageState extends State<BerandaPage> {
               fraction: totalKeluar == 0 ? 0 : k.total / totalKeluar),
           const SizedBox(height: 10),
           Text('${info.label} $persen%',
-              style: const TextStyle(fontSize: 13, color: AppColors.textGrey)),
+              style: TextStyle(fontSize: 13, color: context.t.textGrey)),
         ],
       ),
     );
@@ -206,7 +206,7 @@ class _BerandaPageState extends State<BerandaPage> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.t.surface,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
@@ -215,8 +215,8 @@ class _BerandaPageState extends State<BerandaPage> {
           Row(
             children: [
               Text(label,
-                  style: const TextStyle(
-                      fontSize: 13, color: AppColors.textGrey)),
+                  style: TextStyle(
+                      fontSize: 13, color: context.t.textGrey)),
               const Spacer(),
               Icon(ikon, size: 18, color: warna),
             ],
@@ -237,8 +237,8 @@ class _BerandaPageState extends State<BerandaPage> {
         ? '?'
         : user.nama.trim()[0].toUpperCase();
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.primary,
+      decoration: BoxDecoration(
+        color: context.t.primary,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(32),
           bottomRight: Radius.circular(32),
@@ -279,26 +279,26 @@ class _BerandaPageState extends State<BerandaPage> {
                 borderRadius: BorderRadius.circular(30),
                 child: CircleAvatar(
                   radius: 28,
-                  backgroundColor: Colors.white,
+                  backgroundColor: context.t.surface,
                   child: Text(inisial,
-                      style: const TextStyle(
-                          color: AppColors.primary,
+                      style: TextStyle(
+                          color: context.t.primary,
                           fontSize: 22,
                           fontWeight: FontWeight.w800)),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 18),
           Row(
             children: [
               Expanded(
                   child: _kartuTotal('Pemasukan', r.totalMasuk,
-                      AppColors.income, Icons.north_east)),
-              const SizedBox(width: 12),
+                      context.t.income, Icons.north_east)),
+              SizedBox(width: 12),
               Expanded(
                   child: _kartuTotal('Pengeluaran', r.totalKeluar,
-                      AppColors.expense, Icons.south_east)),
+                      context.t.expense, Icons.south_east)),
             ],
           ),
           const SizedBox(height: 14),

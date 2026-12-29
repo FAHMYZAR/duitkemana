@@ -81,10 +81,10 @@ class _ProfilPageState extends State<ProfilPage> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Batal')),
+              child: Text('Batal')),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: AppColors.expense),
+            style: TextButton.styleFrom(foregroundColor: context.t.expense),
             child: const Text('Keluar'),
           ),
         ],
@@ -106,13 +106,13 @@ class _ProfilPageState extends State<ProfilPage> {
       child: Row(
         children: [
           Text(label,
-              style: const TextStyle(fontSize: 15, color: AppColors.textGrey)),
+              style: TextStyle(fontSize: 15, color: context.t.textGrey)),
           const Spacer(),
           Text(nilai,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textDark)),
+                  color: context.t.textDark)),
         ],
       ),
     );
@@ -137,18 +137,18 @@ class _ProfilPageState extends State<ProfilPage> {
       padding: EdgeInsets.fromLTRB(
           20, MediaQuery.of(context).padding.top + 12, 20, 24),
       children: [
-        const Text('Profil',
+        Text('Profil',
             style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textDark)),
+                color: context.t.textDark)),
         const SizedBox(height: 18),
         Center(
           child: Container(
             width: 96,
             height: 96,
-            decoration: const BoxDecoration(
-                color: AppColors.primary, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+                color: context.t.primary, shape: BoxShape.circle),
             alignment: Alignment.center,
             child: Text(inisial,
                 style: const TextStyle(
@@ -160,39 +160,39 @@ class _ProfilPageState extends State<ProfilPage> {
         const SizedBox(height: 16),
         Text(user.nama,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
-                color: AppColors.textDark)),
+                color: context.t.textDark)),
         const SizedBox(height: 4),
         Text(user.email,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14, color: AppColors.textGrey)),
+            style: TextStyle(fontSize: 14, color: context.t.textGrey)),
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
-            color: AppColors.cardBlue,
+            color: context.t.cardBlue,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
             children: [
-              const Text('Saldo total',
-                  style: TextStyle(fontSize: 14, color: AppColors.textGrey)),
+              Text('Saldo total',
+                  style: TextStyle(fontSize: 14, color: context.t.textGrey)),
               const SizedBox(height: 6),
               AngkaBeranimasi(
                   nilai: r.saldoTotal,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 27,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary)),
+                      color: context.t.primary)),
             ],
           ),
         ),
-        const SizedBox(height: 18),
+        SizedBox(height: 18),
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.t.surface,
             borderRadius: BorderRadius.circular(26),
           ),
           clipBehavior: Clip.antiAlias,
@@ -200,17 +200,17 @@ class _ProfilPageState extends State<ProfilPage> {
           child: Column(
             children: [
               _baris('Transaksi bulan ini', '${r.jumlahTransaksi} transaksi'),
-              const Divider(color: AppColors.divider, height: 1),
+              Divider(color: context.t.divider, height: 1),
               _baris('Kategori terboros', terboros),
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
         OutlinedButton(
           onPressed: _keluarLoading ? null : _keluar,
           style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.expense,
-            side: const BorderSide(color: AppColors.expense),
+            foregroundColor: context.t.expense,
+            side: BorderSide(color: context.t.expense),
             minimumSize: const Size(double.infinity, 56),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16)),
@@ -218,11 +218,11 @@ class _ProfilPageState extends State<ProfilPage> {
                 const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
           child: _keluarLoading
-              ? const SizedBox(
+              ? SizedBox(
                   width: 22,
                   height: 22,
                   child: CircularProgressIndicator(
-                      color: AppColors.expense, strokeWidth: 2.5))
+                      color: context.t.expense, strokeWidth: 2.5))
               : const Text('Keluar'),
         ),
       ],

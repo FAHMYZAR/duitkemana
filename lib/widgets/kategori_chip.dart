@@ -22,7 +22,7 @@ class KategoriChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.surface : AppColors.isiAbu,
+      color: selected ? context.t.surface : context.t.isiAbu,
       elevation: selected ? 1.5 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(99),
@@ -35,7 +35,7 @@ class KategoriChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(99),
             border: Border.all(
-              color: selected ? Colors.transparent : AppColors.divider,
+              color: selected ? Colors.transparent : context.t.divider,
             ),
           ),
           child: Row(
@@ -50,7 +50,7 @@ class KategoriChip extends StatelessWidget {
                 style: TextStyle(
                   fontSize: compact ? 13 : 15,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                  color: AppColors.textDark,
+                  color: context.t.textDark,
                 ),
               ),
             ],
@@ -76,7 +76,7 @@ class TeksChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.surface : AppColors.isiAbu,
+      color: selected ? context.t.surface : context.t.isiAbu,
       elevation: selected ? 1.5 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(12),
@@ -88,7 +88,7 @@ class TeksChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? Colors.transparent : AppColors.divider,
+              color: selected ? Colors.transparent : context.t.divider,
             ),
           ),
           child: Text(
@@ -96,7 +96,7 @@ class TeksChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-              color: AppColors.textDark,
+              color: context.t.textDark,
             ),
           ),
         ),

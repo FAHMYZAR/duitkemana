@@ -5,7 +5,7 @@ class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
   @override
   Widget build(BuildContext context) =>
-      const Center(child: CircularProgressIndicator(color: AppColors.primary));
+      Center(child: CircularProgressIndicator(color: context.t.primary));
 }
 
 class ErrorView extends StatelessWidget {
@@ -19,20 +19,20 @@ class ErrorView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline,
-                  size: 48, color: AppColors.expense),
+              Icon(Icons.error_outline,
+                  size: 48, color: context.t.expense),
               const SizedBox(height: 12),
               Text(message,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.textDark, fontSize: 15)),
+                  style: TextStyle(color: context.t.textDark, fontSize: 15)),
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Coba Lagi'),
+                label: Text('Coba Lagi'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
+                  foregroundColor: context.t.primary,
+                  side: BorderSide(color: context.t.primary),
                   minimumSize: Size.zero,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -57,11 +57,11 @@ class EmptyView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 48, color: AppColors.textGrey),
+              Icon(icon, size: 48, color: context.t.textGrey),
               const SizedBox(height: 12),
               Text(message,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.textGrey, fontSize: 15)),
+                  style: TextStyle(color: context.t.textGrey, fontSize: 15)),
             ],
           ),
         ),

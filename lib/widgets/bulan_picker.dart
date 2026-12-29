@@ -32,9 +32,9 @@ class BulanPickerButton extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         minimumSize: Size.zero,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
-        backgroundColor: filled ? AppColors.primary : Colors.white,
-        foregroundColor: filled ? Colors.white : AppColors.primary,
-        side: BorderSide(color: filled ? AppColors.primary : AppColors.primary),
+        backgroundColor: filled ? context.t.primary : context.t.surface,
+        foregroundColor: filled ? Colors.white : context.t.primary,
+        side: BorderSide(color: filled ? context.t.primary : context.t.primary),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
       ),
@@ -108,7 +108,7 @@ class _BulanDialogState extends State<_BulanDialog> {
                   child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: aktif ? AppColors.primary : AppColors.cardBlue,
+                      color: aktif ? context.t.primary : context.t.cardBlue,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
@@ -116,7 +116,7 @@ class _BulanDialogState extends State<_BulanDialog> {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: aktif ? Colors.white : AppColors.textDark,
+                        color: aktif ? Colors.white : context.t.textDark,
                       ),
                     ),
                   ),
@@ -129,11 +129,11 @@ class _BulanDialogState extends State<_BulanDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Batal'),
+          child: Text('Batal'),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, DateTime(_year, _month)),
-          style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+          style: FilledButton.styleFrom(backgroundColor: context.t.primary),
           child: const Text('Pilih'),
         ),
       ],

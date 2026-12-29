@@ -29,10 +29,10 @@ class _AppButtonState extends State<AppButton> {
   @override
   Widget build(BuildContext context) {
     final (Color bg, Color fg) = switch (widget.variant) {
-      AppButtonVariant.utama => (AppColors.primary, Colors.white),
-      AppButtonVariant.kedua => (AppColors.isiAbu, AppColors.biruTeks),
-      AppButtonVariant.bahaya => (AppColors.expenseSoft, AppColors.expense),
-      AppButtonVariant.halus => (Colors.transparent, AppColors.biruTeks),
+      AppButtonVariant.utama => (context.t.primary, Colors.white),
+      AppButtonVariant.kedua => (context.t.isiAbu, context.t.biruTeks),
+      AppButtonVariant.bahaya => (context.t.expenseSoft, context.t.expense),
+      AppButtonVariant.halus => (Colors.transparent, context.t.biruTeks),
     };
     final aktif = widget.onPressed != null && !widget.loading;
     final redup = widget.onPressed == null && !widget.loading;

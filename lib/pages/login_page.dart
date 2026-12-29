@@ -81,21 +81,21 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
               const SizedBox(height: 20),
-              const Text('Duit Kemana?',
+              Text('Duit Kemana?',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textDark)),
+                      color: context.t.textDark)),
               const SizedBox(height: 6),
-              const Text('Catat 5 detik, tahu duitmu ke mana',
+              Text('Catat 5 detik, tahu duitmu ke mana',
                   textAlign: TextAlign.center,
                   style:
-                      TextStyle(fontSize: 15, color: AppColors.textGrey)),
+                      TextStyle(fontSize: 15, color: context.t.textGrey)),
               const SizedBox(height: 36),
-              const Text('Email kampus',
+              Text('Email kampus',
                   style:
-                      TextStyle(fontSize: 14, color: AppColors.textGrey)),
+                      TextStyle(fontSize: 14, color: context.t.textGrey)),
               const SizedBox(height: 8),
               TextField(
                 controller: _email,
@@ -105,9 +105,9 @@ class _LoginPageState extends State<LoginPage> {
                     hintText: 'email@almaata.ac.id'),
               ),
               const SizedBox(height: 18),
-              const Text('Password',
+              Text('Password',
                   style:
-                      TextStyle(fontSize: 14, color: AppColors.textGrey)),
+                      TextStyle(fontSize: 14, color: context.t.textGrey)),
               const SizedBox(height: 8),
               TextField(
                 controller: _password,
@@ -129,11 +129,11 @@ class _LoginPageState extends State<LoginPage> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.expense.withValues(alpha: 0.1),
+                    color: context.t.expense.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(_error!,
-                      style: const TextStyle(color: AppColors.expense)),
+                      style: TextStyle(color: context.t.expense)),
                 ),
               ],
               const SizedBox(height: 24),
@@ -146,25 +146,25 @@ class _LoginPageState extends State<LoginPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Belum punya akun? ',
-                      style: TextStyle(color: AppColors.textGrey)),
+                  Text('Belum punya akun? ',
+                      style: TextStyle(color: context.t.textGrey)),
                   InkWell(
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
                           builder: (_) => const RegisterPage()),
                     ),
-                    child: const Text('Daftar',
+                    child: Text('Daftar',
                         style: TextStyle(
-                            color: AppColors.primary,
+                            color: context.t.primary,
                             fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              const Text('Khusus mahasiswa Universitas Alma Ata',
+              Text('Khusus mahasiswa Universitas Alma Ata',
                   textAlign: TextAlign.center,
                   style:
-                      TextStyle(fontSize: 13, color: AppColors.textGrey)),
+                      TextStyle(fontSize: 13, color: context.t.textGrey)),
             ],
           ),
         ),

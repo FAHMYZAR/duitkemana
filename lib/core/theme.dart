@@ -34,10 +34,9 @@ class AppColors {
 }
 
 /// Token tema gelap dari `[data-tema="gelap"]` Kedai-Fahmyzzx.html.
-/// Belum diaktifkan sebagai tema aplikasi — aktivasi butuh audit warna
-/// hardcoded di halaman (lihat docs/DESAIN-DARI-KEDAI.md seksi 8).
 class AppColorsDark {
   static const primary = Color(0xFF2563EB);
+  static const primaryDark = Color(0xFF8DB4FF);
   static const biruTeks = Color(0xFF8DB4FF);
   static const biruMuda = Color(0xFF1A2A4D);
   static const income = Color(0xFF6EE7A0);
@@ -48,6 +47,7 @@ class AppColorsDark {
   static const warningSoft = Color(0xFF3D2B06);
   static const bg = Color(0xFF000000);
   static const surface = Color(0xFF1C1C1E);
+  static const cardBlue = Color(0xFF1A2A4D);
   static const textDark = Color(0xFFFFFFFF);
   static const textGrey = Color(0xFFA5A6B0);
   static const pudar = Color(0xFF9596A0);
@@ -59,6 +59,133 @@ class AppColorsDark {
   static const isiAbu = Color(0x3D767680);
   static const kaca = Color(0xD42A2A2E);
   static const kacaTepi = Color(0x24FFFFFF);
+  static const kacaBayang = [
+    BoxShadow(color: Color(0x90000000), blurRadius: 32, offset: Offset(0, 8)),
+  ];
+}
+
+/// Token warna aktif sesuai tema (akses via `context.t`).
+class AppTokens extends ThemeExtension<AppTokens> {
+  final Color primary;
+  final Color primaryDark;
+  final Color biruTeks;
+  final Color biruMuda;
+  final Color income;
+  final Color incomeSoft;
+  final Color expense;
+  final Color expenseSoft;
+  final Color warning;
+  final Color warningSoft;
+  final Color bg;
+  final Color surface;
+  final Color cardBlue;
+  final Color textDark;
+  final Color textGrey;
+  final Color pudar;
+  final Color samar;
+  final Color abu;
+  final Color abuMuda;
+  final Color tekan;
+  final Color divider;
+  final Color isiAbu;
+  final Color kaca;
+  final Color kacaTepi;
+  final List<BoxShadow> kacaBayang;
+
+  const AppTokens({
+    required this.primary,
+    required this.primaryDark,
+    required this.biruTeks,
+    required this.biruMuda,
+    required this.income,
+    required this.incomeSoft,
+    required this.expense,
+    required this.expenseSoft,
+    required this.warning,
+    required this.warningSoft,
+    required this.bg,
+    required this.surface,
+    required this.cardBlue,
+    required this.textDark,
+    required this.textGrey,
+    required this.pudar,
+    required this.samar,
+    required this.abu,
+    required this.abuMuda,
+    required this.tekan,
+    required this.divider,
+    required this.isiAbu,
+    required this.kaca,
+    required this.kacaTepi,
+    required this.kacaBayang,
+  });
+
+  static const light = AppTokens(
+    primary: AppColors.primary,
+    primaryDark: AppColors.primaryDark,
+    biruTeks: AppColors.biruTeks,
+    biruMuda: AppColors.biruMuda,
+    income: AppColors.income,
+    incomeSoft: AppColors.incomeSoft,
+    expense: AppColors.expense,
+    expenseSoft: AppColors.expenseSoft,
+    warning: AppColors.warning,
+    warningSoft: AppColors.warningSoft,
+    bg: AppColors.bg,
+    surface: AppColors.surface,
+    cardBlue: AppColors.cardBlue,
+    textDark: AppColors.textDark,
+    textGrey: AppColors.textGrey,
+    pudar: AppColors.pudar,
+    samar: AppColors.samar,
+    abu: AppColors.abu,
+    abuMuda: AppColors.abuMuda,
+    tekan: AppColors.tekan,
+    divider: AppColors.divider,
+    isiAbu: AppColors.isiAbu,
+    kaca: AppColors.kaca,
+    kacaTepi: AppColors.kacaTepi,
+    kacaBayang: AppColors.kacaBayang,
+  );
+
+  static const dark = AppTokens(
+    primary: AppColorsDark.primary,
+    primaryDark: AppColorsDark.primaryDark,
+    biruTeks: AppColorsDark.biruTeks,
+    biruMuda: AppColorsDark.biruMuda,
+    income: AppColorsDark.income,
+    incomeSoft: AppColorsDark.incomeSoft,
+    expense: AppColorsDark.expense,
+    expenseSoft: AppColorsDark.expenseSoft,
+    warning: AppColorsDark.warning,
+    warningSoft: AppColorsDark.warningSoft,
+    bg: AppColorsDark.bg,
+    surface: AppColorsDark.surface,
+    cardBlue: AppColorsDark.cardBlue,
+    textDark: AppColorsDark.textDark,
+    textGrey: AppColorsDark.textGrey,
+    pudar: AppColorsDark.pudar,
+    samar: AppColorsDark.samar,
+    abu: AppColorsDark.abu,
+    abuMuda: AppColorsDark.abuMuda,
+    tekan: AppColorsDark.tekan,
+    divider: AppColorsDark.divider,
+    isiAbu: AppColorsDark.isiAbu,
+    kaca: AppColorsDark.kaca,
+    kacaTepi: AppColorsDark.kacaTepi,
+    kacaBayang: AppColorsDark.kacaBayang,
+  );
+
+  @override
+  AppTokens copyWith() => this;
+
+  @override
+  AppTokens lerp(ThemeExtension<AppTokens>? other, double t) =>
+      t < 0.5 ? this : (other is AppTokens ? other : this);
+}
+
+extension AppContext on BuildContext {
+  AppTokens get t => Theme.of(this).extension<AppTokens>() ?? AppTokens.light;
 }
 
 /// Radius dari Kedai: --s1 16, --s2 26, pill 99, sheet 36, ubin 9.
@@ -79,58 +206,58 @@ class AppMotion {
 }
 
 class AppTheme {
-  static ThemeData get light {
+  static ThemeData _build(Brightness brightness, AppTokens t) {
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.light,
+      seedColor: t.primary,
+      brightness: brightness,
     ).copyWith(
-      primary: AppColors.primary,
+      primary: t.primary,
       onPrimary: Colors.white,
-      surface: AppColors.surface,
-      onSurface: AppColors.textDark,
-      error: AppColors.expense,
+      surface: t.surface,
+      onSurface: t.textDark,
+      error: t.expense,
     );
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Inter',
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.bg,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.bg,
-        foregroundColor: AppColors.textDark,
+      scaffoldBackgroundColor: t.bg,
+      appBarTheme: AppBarTheme(
+        backgroundColor: t.bg,
+        foregroundColor: t.textDark,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.w600,
-          color: AppColors.textDark,
+          color: t.textDark,
           fontFamily: 'Inter',
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: t.surface,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.field),
-          borderSide: const BorderSide(color: AppColors.divider),
+          borderSide: BorderSide(color: t.divider),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.field),
-          borderSide: const BorderSide(color: AppColors.divider),
+          borderSide: BorderSide(color: t.divider),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.field),
-          borderSide: const BorderSide(color: AppColors.biruTeks, width: 2),
+          borderSide: BorderSide(color: t.biruTeks, width: 2),
         ),
-        labelStyle: const TextStyle(color: AppColors.textGrey),
-        hintStyle: const TextStyle(color: AppColors.samar),
+        labelStyle: TextStyle(color: t.textGrey),
+        hintStyle: TextStyle(color: t.samar),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: t.primary,
           foregroundColor: Colors.white,
           minimumSize: const Size(double.infinity, 50),
           padding: const EdgeInsets.symmetric(horizontal: 22),
@@ -142,7 +269,7 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: t.primary,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadii.pill)),
@@ -152,8 +279,8 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.biruTeks,
-          side: const BorderSide(color: AppColors.divider),
+          foregroundColor: t.biruTeks,
+          side: BorderSide(color: t.divider),
           minimumSize: const Size(double.infinity, 50),
           shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(AppRadii.pill)),
@@ -162,40 +289,29 @@ class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: t.surface,
         elevation: 0,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.s2)),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.bg,
-        shape: RoundedRectangleBorder(
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: t.bg,
+        shape: const RoundedRectangleBorder(
           borderRadius:
               BorderRadius.vertical(top: Radius.circular(AppRadii.sheetTop)),
         ),
       ),
       dialogTheme: DialogThemeData(
+        backgroundColor: t.surface,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.dialog)),
       ),
+      extensions: [t],
     );
   }
 
-  /// Tema gelap Kedai (token di AppColorsDark). Belum dipakai sebagai
-  /// themeMode aplikasi — lihat catatan di AppColorsDark.
-  static ThemeData get dark {
-    return ThemeData(
-      useMaterial3: true,
-      fontFamily: 'Inter',
-      brightness: Brightness.dark,
-      scaffoldBackgroundColor: AppColorsDark.bg,
-      colorScheme: const ColorScheme.dark(
-        primary: AppColorsDark.primary,
-        onPrimary: Colors.white,
-        surface: AppColorsDark.surface,
-        onSurface: AppColorsDark.textDark,
-        error: AppColorsDark.expense,
-      ),
-    );
-  }
+  static ThemeData get light => _build(Brightness.light, AppTokens.light);
+
+  /// Tema gelap Kedai — kini menjadi tema default aplikasi.
+  static ThemeData get dark => _build(Brightness.dark, AppTokens.dark);
 }

@@ -28,10 +28,10 @@ class AppBottomNav extends StatelessWidget {
     return 3 + (page - 2);
   }
 
-  Widget _tab(int page, String label, IconData outline, IconData filled,
-      double pageFloat) {
+  Widget _tab(AppTokens t, int page, String label, IconData outline,
+      IconData filled, double pageFloat) {
     final activity = (1 - (pageFloat - page).abs()).clamp(0.0, 1.0);
-    final warna = Color.lerp(AppColors.textGrey, AppColors.biruTeks, activity)!;
+    final warna = Color.lerp(t.textGrey, t.biruTeks, activity)!;
     final terisi = activity > 0.5;
     return Expanded(
       child: InkWell(
@@ -64,14 +64,14 @@ class AppBottomNav extends StatelessWidget {
     );
   }
 
-  Widget _tambah() {
+  Widget _tambah(AppTokens t) {
     return Expanded(
       child: Center(
         child: Material(
-          color: AppColors.primary,
+          color: t.primary,
           shape: const CircleBorder(),
           elevation: 2,
-          shadowColor: AppColors.primary.withValues(alpha: 0.35),
+          shadowColor: t.primary.withValues(alpha: 0.35),
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onAdd,
@@ -94,7 +94,7 @@ class AppBottomNav extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(99),
-          boxShadow: AppColors.kacaBayang,
+          boxShadow: context.t.kacaBayang,
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(99),
@@ -103,9 +103,9 @@ class AppBottomNav extends StatelessWidget {
             child: Container(
               height: 64,
               decoration: BoxDecoration(
-                color: AppColors.kaca,
+                color: context.t.kaca,
                 borderRadius: BorderRadius.circular(99),
-                border: Border.all(color: AppColors.kacaTepi, width: 0.75),
+                border: Border.all(color: context.t.kacaTepi, width: 0.75),
               ),
               child: LayoutBuilder(
                 builder: (context, cons) {
@@ -126,22 +126,25 @@ class AppBottomNav extends StatelessWidget {
                             width: slotW,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: AppColors.biruMuda,
+                                color: context.t.biruMuda,
                                 borderRadius: BorderRadius.circular(99),
                               ),
                             ),
                           ),
                           Row(
                             children: [
-                              _tab(0, 'Beranda', Icons.home_outlined,
-                                  Icons.home, pageFloat),
-                              _tab(1, 'Transaksi', Icons.receipt_long_outlined,
+                              _tab(context.t, 0, 'Beranda',
+                                  Icons.home_outlined, Icons.home, pageFloat),
+                              _tab(context.t, 1, 'Transaksi',
+                                  Icons.receipt_long_outlined,
                                   Icons.receipt_long, pageFloat),
-                              _tambah(),
-                              _tab(2, 'Laporan', Icons.bar_chart_outlined,
-                                  Icons.bar_chart, pageFloat),
-                              _tab(3, 'Profil', Icons.person_outline,
-                                  Icons.person, pageFloat),
+                              _tambah(context.t),
+                              _tab(context.t, 2, 'Laporan',
+                                  Icons.bar_chart_outlined, Icons.bar_chart,
+                                  pageFloat),
+                              _tab(context.t, 3, 'Profil',
+                                  Icons.person_outline, Icons.person,
+                                  pageFloat),
                             ],
                           ),
                         ],

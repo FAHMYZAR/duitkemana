@@ -43,28 +43,28 @@ class KartuTransaksi extends StatelessWidget {
                     judul,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textDark,
+                      color: context.t.textDark,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     formatTanggal(transaksi.tanggal),
-                    style: const TextStyle(
-                        fontSize: 13, color: AppColors.textGrey),
+                    style: TextStyle(
+                        fontSize: 13, color: context.t.textGrey),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: 8),
             Text(
               '${masuk ? '+' : '-'} ${angkaSaja(transaksi.nominal)}',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: masuk ? AppColors.income : AppColors.expense,
+                color: masuk ? context.t.income : context.t.expense,
               ),
             ),
           ],

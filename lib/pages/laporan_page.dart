@@ -81,8 +81,8 @@ class _LaporanPageState extends State<LaporanPage> {
     return Column(
       children: [
         Container(
-          decoration: const BoxDecoration(
-            color: AppColors.primary,
+          decoration: BoxDecoration(
+            color: context.t.primary,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(32),
               bottomRight: Radius.circular(32),
@@ -156,7 +156,7 @@ class _LaporanPageState extends State<LaporanPage> {
         r.kategoriTerboros != null &&
         r.kategoriTerboros!.isNotEmpty;
     return RefreshIndicator(
-      color: AppColors.primary,
+      color: context.t.primary,
       onRefresh: _muat,
       child: CustomScrollView(
         controller: _scroll,
@@ -168,14 +168,14 @@ class _LaporanPageState extends State<LaporanPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (urut.isEmpty)
-                    const Column(
+                    Column(
                       children: [
                         SizedBox(height: 24),
                         Center(child: PieKategori(data: [])),
                         SizedBox(height: 12),
                         Center(
                           child: Text('Belum ada data',
-                              style: TextStyle(color: AppColors.textGrey)),
+                              style: TextStyle(color: context.t.textGrey)),
                         ),
                         SizedBox(height: 24),
                       ],
@@ -212,16 +212,16 @@ class _LaporanPageState extends State<LaporanPage> {
                                               kategoriOf(k.kategori).label,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                   fontSize: 15,
                                                   fontWeight: FontWeight.w700,
-                                                  color: AppColors.textDark)),
+                                                  color: context.t.textDark)),
                                         ),
                                         const SizedBox(width: 6),
                                         Text(formatSingkat(k.total),
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                                 fontSize: 14,
-                                                color: AppColors.textGrey)),
+                                                color: context.t.textGrey)),
                                       ],
                                     ),
                                     const SizedBox(height: 12),
@@ -237,26 +237,26 @@ class _LaporanPageState extends State<LaporanPage> {
                     const SizedBox(height: 8),
                     Text(
                       'Kategori terboros: ${kategoriOf(r.kategoriTerboros!).label}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.expense),
+                          color: context.t.expense),
                     ),
                   ],
                   const SizedBox(height: 22),
                   Row(
                     children: [
-                      const Text('Transaksi',
+                      Text('Transaksi',
                           style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.textDark)),
+                              color: context.t.textDark)),
                       const Spacer(),
                       InkWell(
                         onTap: () => widget.onSeeAll(_bulan),
-                        child: const Text('Lihat semua',
+                        child: Text('Lihat semua',
                             style: TextStyle(
-                                fontSize: 14, color: AppColors.textGrey)),
+                                fontSize: 14, color: context.t.textGrey)),
                       ),
                     ],
                   ),
@@ -266,11 +266,11 @@ class _LaporanPageState extends State<LaporanPage> {
             ),
           ),
           if (ditampilkan.isEmpty)
-            const SliverToBoxAdapter(
+            SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
                 child: Text('Belum ada transaksi bulan ini.',
-                    style: TextStyle(color: AppColors.textGrey)),
+                    style: TextStyle(color: context.t.textGrey)),
               ),
             )
           else
@@ -284,7 +284,7 @@ class _LaporanPageState extends State<LaporanPage> {
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.t.surface,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       clipBehavior: Clip.antiAlias,
@@ -319,7 +319,7 @@ class _LaporanPageState extends State<LaporanPage> {
               style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: aktif ? AppColors.primary : Colors.white70)),
+                  color: aktif ? context.t.primary : Colors.white70)),
         ),
       ),
     );

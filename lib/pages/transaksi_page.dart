@@ -93,11 +93,11 @@ class _TransaksiPageState extends State<TransaksiPage> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             child: Row(
               children: [
-                const Text('Transaksi',
+                Text('Transaksi',
                     style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textDark)),
+                        color: context.t.textDark)),
                 const Spacer(),
                 BulanPickerButton(
                   value: _bulan,
@@ -151,11 +151,11 @@ class _TransaksiPageState extends State<TransaksiPage> {
     final data = _data;
     if (data == null) {
       if (_error != null) return ErrorView(message: _error!, onRetry: _muat);
-      return const LoadingView();
+      return LoadingView();
     }
     if (data.isEmpty) {
       return RefreshIndicator(
-        color: AppColors.primary,
+        color: context.t.primary,
         onRefresh: _muat,
         child: ListView(
           controller: _scroll,
@@ -167,13 +167,13 @@ class _TransaksiPageState extends State<TransaksiPage> {
       );
     }
     return RefreshIndicator(
-      color: AppColors.primary,
+      color: context.t.primary,
       onRefresh: _muat,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.t.surface,
             borderRadius: BorderRadius.circular(26),
           ),
           clipBehavior: Clip.antiAlias,
@@ -181,9 +181,9 @@ class _TransaksiPageState extends State<TransaksiPage> {
             controller: _scroll,
             padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
             itemCount: data.length,
-            separatorBuilder: (_, _) => const Padding(
+            separatorBuilder: (_, _) => Padding(
               padding: EdgeInsets.only(left: 45),
-              child: Divider(height: 1, color: AppColors.divider),
+              child: Divider(height: 1, color: context.t.divider),
             ),
             itemBuilder: (_, i) => KartuTransaksi(
               transaksi: data[i],

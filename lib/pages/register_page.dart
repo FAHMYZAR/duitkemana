@@ -64,7 +64,7 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Widget _label(String t) => Text(t,
-      style: const TextStyle(fontSize: 14, color: AppColors.textGrey));
+      style: TextStyle(fontSize: 14, color: context.t.textGrey));
 
   @override
   Widget build(BuildContext context) {
@@ -79,8 +79,8 @@ class _RegisterPageState extends State<RegisterPage> {
                 alignment: Alignment.centerLeft,
                 child: IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.arrow_back,
-                      color: AppColors.primary),
+                  icon: Icon(Icons.arrow_back,
+                      color: context.t.primary),
                 ),
               ),
               const SizedBox(height: 8),
@@ -88,8 +88,8 @@ class _RegisterPageState extends State<RegisterPage> {
                 child: Container(
                   width: 92,
                   height: 92,
-                  decoration: const BoxDecoration(
-                    color: AppColors.primary,
+                  decoration: BoxDecoration(
+                    color: context.t.primary,
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
@@ -101,17 +101,17 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
               ),
               const SizedBox(height: 18),
-              const Text('Daftar',
+              Text('Daftar',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.textDark)),
+                      color: context.t.textDark)),
               const SizedBox(height: 6),
-              const Text('Pakai email kampus @almaata.ac.id',
+              Text('Pakai email kampus @almaata.ac.id',
                   textAlign: TextAlign.center,
                   style:
-                      TextStyle(fontSize: 15, color: AppColors.textGrey)),
+                      TextStyle(fontSize: 15, color: context.t.textGrey)),
               const SizedBox(height: 32),
               _label('Nama'),
               const SizedBox(height: 8),
@@ -153,11 +153,11 @@ class _RegisterPageState extends State<RegisterPage> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppColors.expense.withValues(alpha: 0.1),
+                    color: context.t.expense.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(_error!,
-                      style: const TextStyle(color: AppColors.expense)),
+                      style: TextStyle(color: context.t.expense)),
                 ),
               ],
               const SizedBox(height: 24),
@@ -170,13 +170,13 @@ class _RegisterPageState extends State<RegisterPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Sudah punya akun? ',
-                      style: TextStyle(color: AppColors.textGrey)),
+                  Text('Sudah punya akun? ',
+                      style: TextStyle(color: context.t.textGrey)),
                   InkWell(
                     onTap: () => Navigator.pop(context),
-                    child: const Text('Masuk',
+                    child: Text('Masuk',
                         style: TextStyle(
-                            color: AppColors.primary,
+                            color: context.t.primary,
                             fontWeight: FontWeight.w700)),
                   ),
                 ],
