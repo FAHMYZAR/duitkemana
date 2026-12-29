@@ -130,7 +130,11 @@ class _BerandaPageState extends State<BerandaPage> {
                 else
                   Container(
                     decoration: BoxDecoration(
-                      color: context.t.surface,
+                      gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [context.t.surface, context.t.tekan],
+        ),
                       borderRadius: BorderRadius.circular(26),
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -155,28 +159,92 @@ class _BerandaPageState extends State<BerandaPage> {
 
   Widget _kartuTotal(String label, int nominal, Color warna, IconData ikon) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        // Gradasi lawanan header biru: putih ke biru-muda dengan efek
+        // timbul (bayangan jatuh #0b1c4a, kilau atas, bayang bawah).
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Colors.white, Color(0xFFE4ECFF)],
+        ),
         borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(label,
-                  style: TextStyle(
-                      fontSize: 13, color: const Color(0xFF5C5D66))),
-              const Spacer(),
-              Icon(ikon, size: 18, color: warna),
-            ],
+        border: Border.all(color: Colors.white.withValues(alpha: 0.65)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x240B1C4A),
+            blurRadius: 18,
+            offset: Offset(0, 9),
           ),
-          const SizedBox(height: 8),
-          AngkaBeranimasi(
-              nilai: nominal,
-              style: TextStyle(
-                  fontSize: 17, fontWeight: FontWeight.w800, color: warna)),
+          BoxShadow(
+            color: Color(0x290B1C4A),
+            blurRadius: 4,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 22,
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white.withValues(alpha: 0.55),
+                    Colors.white.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 14,
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    const Color(0x140B1C4A),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(label,
+                        style: const TextStyle(
+                            fontSize: 13, color: Color(0xFF5C5D66))),
+                    const Spacer(),
+                    Icon(ikon, size: 18, color: warna),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                AngkaBeranimasi(
+                    nilai: nominal,
+                    style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: warna)),
+              ],
+            ),
+          ),
         ],
       ),
     );

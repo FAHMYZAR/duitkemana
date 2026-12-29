@@ -69,17 +69,28 @@ class AppBottomNav extends StatelessWidget {
   Widget _tambah(AppTokens t) {
     return Expanded(
       child: Center(
-        child: Material(
-          color: t.primary,
-          shape: const CircleBorder(),
-          elevation: 2,
-          shadowColor: t.primary.withValues(alpha: 0.35),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onAdd,
-            child: const SizedBox(
-              width: 48,
-              height: 48,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onAdd,
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [t.primary, t.primaryDark],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: t.primary.withValues(alpha: 0.4),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: const Center(
               child: AppIcon(name: 'i-add', size: 26, color: Colors.white),
             ),
           ),

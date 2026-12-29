@@ -128,22 +128,6 @@ class _LaporanPageState extends State<LaporanPage> {
             ],
           ),
         ),
-        Transform.translate(
-          offset: const Offset(0, -16),
-          child: BulanPickerButton(
-            value: _bulan,
-            filled: true,
-            onChanged: (d) {
-              _bulan = DateTime(d.year, d.month);
-              setState(() {
-                _ringkasan = null;
-                _semuaTx = const [];
-                _error = null;
-              });
-              _muat();
-            },
-          ),
-        ),
         Expanded(
           child: r == null
               ? (_error != null
@@ -173,7 +157,7 @@ class _LaporanPageState extends State<LaporanPage> {
         controller: _scroll,
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -255,6 +239,22 @@ class _LaporanPageState extends State<LaporanPage> {
                     ),
                   ],
                   const SizedBox(height: 22),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: BulanPickerButton(
+                      value: _bulan,
+                      onChanged: (d) {
+                        _bulan = DateTime(d.year, d.month);
+                        setState(() {
+                          _ringkasan = null;
+                          _semuaTx = const [];
+                          _error = null;
+                        });
+                        _muat();
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 14),
                   Row(
                     children: [
                       Text('Transaksi',
@@ -295,7 +295,11 @@ class _LaporanPageState extends State<LaporanPage> {
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: context.t.surface,
+                        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [context.t.surface, context.t.tekan],
+        ),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       clipBehavior: Clip.antiAlias,
@@ -339,6 +343,15 @@ class _LaporanPageState extends State<LaporanPage> {
           decoration: BoxDecoration(
             color: aktif ? Colors.white : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
+            boxShadow: aktif
+                ? [
+                    const BoxShadow(
+                      color: Color(0x1A000000),
+                      blurRadius: 6,
+                      offset: Offset(0, 2),
+                    ),
+                  ]
+                : null,
           ),
           child: Text(label,
               style: TextStyle(

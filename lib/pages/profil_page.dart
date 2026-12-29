@@ -178,7 +178,18 @@ class _ProfilPageState extends State<ProfilPage> {
         Container(
           padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
-            color: context.t.cardBlue,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [context.t.cardBlue, context.t.bg],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.35),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ],
             borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
@@ -198,7 +209,11 @@ class _ProfilPageState extends State<ProfilPage> {
         SizedBox(height: 18),
         Container(
           decoration: BoxDecoration(
-            color: context.t.surface,
+            gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [context.t.surface, context.t.tekan],
+        ),
             borderRadius: BorderRadius.circular(26),
           ),
           clipBehavior: Clip.antiAlias,

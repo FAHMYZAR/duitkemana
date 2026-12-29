@@ -50,8 +50,24 @@ class _AppButtonState extends State<AppButton> {
           child: Container(
             height: widget.variant == AppButtonVariant.halus ? 44 : 50,
             decoration: BoxDecoration(
-              color: bg,
+              color: widget.variant == AppButtonVariant.utama ? null : bg,
+              gradient: widget.variant == AppButtonVariant.utama
+                  ? LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [context.t.primary, context.t.primaryDark],
+                    )
+                  : null,
               borderRadius: BorderRadius.circular(AppRadii.pill),
+              boxShadow: widget.variant == AppButtonVariant.utama
+                  ? [
+                      BoxShadow(
+                        color: context.t.primary.withValues(alpha: 0.35),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null,
             ),
             alignment: Alignment.center,
             child: widget.loading

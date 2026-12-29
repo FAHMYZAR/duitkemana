@@ -173,7 +173,11 @@ class _TransaksiPageState extends State<TransaksiPage> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
         child: Container(
           decoration: BoxDecoration(
-            color: context.t.surface,
+            gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [context.t.surface, context.t.tekan],
+        ),
             borderRadius: BorderRadius.circular(26),
           ),
           clipBehavior: Clip.antiAlias,

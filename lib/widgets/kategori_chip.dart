@@ -22,7 +22,7 @@ class KategoriChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? context.t.biruMuda : context.t.isiAbu,
+      color: Colors.transparent,
       elevation: selected ? 1.5 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(99),
@@ -33,7 +33,15 @@ class KategoriChip extends StatelessWidget {
           padding: EdgeInsets.symmetric(
               horizontal: compact ? 10 : 16, vertical: compact ? 8 : 10),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
+            gradient: selected
+                  ? LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [context.t.biruMuda, context.t.tekan],
+                    )
+                  : null,
+                color: selected ? null : context.t.isiAbu,
+                borderRadius: BorderRadius.circular(99),
             border: Border.all(
               color: selected ? Colors.transparent : context.t.divider,
             ),
@@ -76,7 +84,7 @@ class TeksChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? context.t.biruMuda : context.t.isiAbu,
+      color: Colors.transparent,
       elevation: selected ? 1.5 : 0,
       shadowColor: Colors.black.withValues(alpha: 0.12),
       borderRadius: BorderRadius.circular(12),
@@ -86,7 +94,15 @@ class TeksChip extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            gradient: selected
+                  ? LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [context.t.biruMuda, context.t.tekan],
+                    )
+                  : null,
+                color: selected ? null : context.t.isiAbu,
+                borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: selected ? Colors.transparent : context.t.divider,
             ),

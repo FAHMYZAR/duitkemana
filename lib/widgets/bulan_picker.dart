@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import '../core/format.dart';
 import '../core/theme.dart';
+import 'app_icon.dart';
 
 const _bulanSingkat = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
 ];
 
-/// Tombol pil pemilih bulan. Ketuk membuka dialog bulan/tahun.
-class BulanPickerButton extends StatelessWidget {
+/// Tombol pil pemilih bulan dengan ikon kalender. Default outlined;
+/// saat dialog dibuka (diklik) pill menjadi filled bergradasi timbul,
+/// dan kembali outlined setelah dialog ditutup.
+class BulanPickerButton extends StatefulWidget {
   final DateTime value;
   final ValueChanged<DateTime> onChanged;
   final bool filled;
@@ -20,25 +23,67 @@ class BulanPickerButton extends StatelessWidget {
   });
 
   @override
+  State<BulanPickerButton> createState() => _BulanPickerButtonState();
+}
+
+class _BulanPickerButtonState extends State<BulanPickerButton> {
+  bool _terbuka = false;
+
+  @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    final gradasi = widget.filled || _terbuka;
+    final tombol = OutlinedButton(
       onPressed: () async {
+        setState(() => _terbuka = true);
         final hasil = await showDialog<DateTime>(
           context: context,
-          builder: (_) => _BulanDialog(initial: value),
+          builder: (_) => _BulanDialog(initial: widget.value),
         );
-        if (hasil != null) onChanged(hasil);
+        if (mounted) setState(() => _terbuka = false);
+        if (hasil != null) widget.onChanged(hasil);
       },
       style: OutlinedButton.styleFrom(
         minimumSize: Size.zero,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
-        backgroundColor: filled ? context.t.primary : context.t.surface,
-        foregroundColor: filled ? Colors.white : context.t.primary,
-        side: BorderSide(color: filled ? context.t.primary : context.t.primary),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+        backgroundColor: gradasi ? Colors.transparent : context.t.surface,
+        foregroundColor: gradasi ? Colors.white : context.t.primary,
+        side: BorderSide(
+            color: gradasi ? Colors.transparent : context.t.primary),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle:
+            const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
       ),
-      child: Text(bulanLabel(value)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppIcon(
+              name: 'i-calendar',
+              size: 18,
+              color: gradasi ? Colors.white : context.t.primary),
+          const SizedBox(width: 7),
+          Text(bulanLabel(widget.value)),
+        ],
+      ),
+    );
+    if (!gradasi) return tombol;
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [context.t.primary, context.t.primaryDark],
+        ),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: context.t.primary.withValues(alpha: 0.35),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: tombol,
     );
   }
 }
